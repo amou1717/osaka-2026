@@ -1,24 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="kiln">
-  <title>2026 農曆年前大阪七日遊｜阿丁的親子手帳與實戰攻略</title>
-
+  <title>2026 農曆年前大阪七日遊｜阿丁親子自由行手帳與攻略</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
-
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
-
   <style>
     :root {
       color-scheme: light;
 
-      /* 1. Kiln palette: unbleached linen, washi stone, sumi ink, moss & cinnabar */
+      /* 1. Kiln style tokens */
       --background: #f4f1ea;
       --surface-container-low: #ebe6db;
       --surface-container: #e3ddd0;
@@ -45,12 +42,12 @@
       --data-4: #8a6f48;
       --data-context: #c7bfb0;
 
-      /* Fonts (CJK families listed first for Traditional Chinese) */
+      /* 2. Traditional Chinese typography harmonization */
       --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
       --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
       --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
 
-      /* Shape: hand-trimmed 2px washi paper corners */
+      /* Shape */
       --rounded: 0.125rem;
       --rounded-lg: 0.125rem;
       --rounded-full: 0.125rem;
@@ -61,21 +58,19 @@
       --rule-cinnabar-left: 2px solid var(--tertiary);
       --rule-sumi: 1px solid var(--outline);
       --rule-linen: 1px solid var(--outline-variant);
-      --label-tracking: 0.14em;
+      --label-tracking: 0.1em;
 
       /* 3. Shared tokens */
       --positive: #3b5937;
       --warning: #8a6f48;
-      --focus: #9e3b2b;
+      --focus: #1c1b18;
 
-      /* Narrative type scale */
-      --display-size: clamp(2.15rem, 1.35rem + 3.2vw, 3.65rem);
-      --headline-size: clamp(1.55rem, 1.15rem + 1.4vw, 2.15rem);
-      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
-      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
-      --label-size: 0.75rem;
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
 
-      /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
@@ -84,7 +79,6 @@
       --space-2xl: 4rem;
       --space-3xl: 5.5rem;
 
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
@@ -92,66 +86,62 @@
       --dur-long: 420ms;
     }
 
-    /* Base reset */
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { overflow-x: clip; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    header { position: static !important; }
-
-    body {
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
       background-color: var(--background);
       color: var(--on-surface);
       font-family: var(--font-body);
       font-size: var(--body-size);
       line-height: 1.7;
+      scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
-
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
 
     :focus-visible {
       outline: 2px solid var(--focus);
       outline-offset: 2px;
     }
 
-    .page-shell {
-      max-width: 1060px;
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1120px;
       margin: 0 auto;
-      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
     }
-    .page-shell * { min-width: 0; }
+    .page-grid * { min-width: 0; }
 
-    /* Typography helpers */
-    .mono-kicker {
+    /* Masthead & Title Block */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kicker {
       font-family: var(--font-label);
-      font-size: var(--label-size);
       font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
       letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
     }
 
-    .cjk-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--secondary);
-    }
-
-    .num-tabular {
-      font-family: var(--font-label);
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-
-    .display-title {
+    h1.display {
       font-family: var(--font-headline);
-      font-weight: 700;
+      font-weight: 600;
       font-size: var(--display-size);
       line-height: 1.15;
       letter-spacing: -0.01em;
@@ -165,10 +155,102 @@
       font-size: var(--subhead-size);
       line-height: 1.45;
       color: var(--secondary);
-      margin: var(--space-sm) 0 0;
+      margin: var(--space-md) 0 0 0;
+      max-width: 58ch;
     }
 
-    .section-heading {
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .meta-item strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Kiln Signature Vertical Hanko Seal */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.18em;
+      padding: 0.625rem 0.45rem;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      background-color: var(--background);
+      user-select: none;
+      align-self: start;
+    }
+
+    /* Quick Jump Nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .nav-link.is-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-link.is-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-title {
       font-family: var(--font-headline);
       font-weight: 600;
       font-size: var(--headline-size);
@@ -176,859 +258,666 @@
       color: var(--on-surface);
       margin: 0;
     }
-
-    .prose {
-      max-width: 65ch;
-      color: var(--on-surface);
-      margin: 0;
+    .section-note {
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
     }
 
-    .prose-muted {
-      max-width: 65ch;
-      color: var(--on-surface-variant);
-      margin: 0;
-    }
-
-    /* Major section divider */
-    .chapter-section {
-      padding-top: var(--space-2xl);
-      margin-top: var(--space-2xl);
-      border-top: var(--rule-linen);
-    }
-
-    .section-header-block {
-      margin-bottom: var(--space-xl);
-    }
-
-    .section-header-block .mono-kicker {
-      display: block;
-      margin-bottom: var(--space-xs);
-    }
-
-    /* Masthead */
-    .masthead {
-      padding-bottom: var(--space-xl);
-      border-bottom: var(--rule-sumi);
-    }
-
-    .masthead-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-lg);
-    }
-
-    .masthead-title-wrap {
-      flex: 1 1 auto;
-    }
-
-    /* Defining treatment 1: Vertical cinnabar seal stamp (single hanko per page) */
-    .seal-stamp {
-      border: 1px solid var(--tertiary);
-      color: var(--tertiary);
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: 0.8125rem;
-      letter-spacing: 0.22em;
-      padding: 0.55rem 0.4rem;
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      line-height: 1.2;
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .colophon-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm) var(--space-lg);
-      margin-top: var(--space-lg);
-      padding-top: var(--space-md);
-      border-top: var(--rule-linen);
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
-    }
-
-    .colophon-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .colophon-item strong {
-      color: var(--on-surface);
-      font-weight: 600;
-    }
-
-    .lede-paragraph {
-      margin-top: var(--space-lg);
-      font-size: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
-      line-height: 1.75;
-      max-width: 65ch;
-      color: var(--on-surface);
-    }
-
-    /* Defining treatment 2: Washi-stone panels with 2px sumi left spine */
-    .kpi-grid {
+    /* Washi Cards */
+    .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
       gap: var(--space-md);
-      margin-top: var(--space-xl);
     }
-
     .washi-card {
-      background: var(--surface-container-low);
+      background-color: var(--surface-container-low);
       border-left: var(--rule-sumi-left);
       border-radius: var(--rounded);
       padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
     }
-
     .washi-card.is-cinnabar {
       border-left: var(--rule-cinnabar-left);
     }
-
     .washi-card.is-moss {
       border-left: var(--rule-moss-left);
     }
-
-    .washi-card .card-kicker {
-      display: block;
-      margin-bottom: var(--space-xs);
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
     }
-
-    .washi-card .value {
+    .washi-value {
       font-family: var(--font-headline);
       font-weight: 600;
-      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.95rem);
+      font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
       line-height: 1.2;
       color: var(--on-surface);
       font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-value.is-accent {
+      color: var(--tertiary);
+    }
+    .washi-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Prose & Intro */
+    .prose-lead {
+      max-width: 68ch;
+      color: var(--on-surface);
       margin: 0;
     }
-
-    .washi-card .note {
-      color: var(--secondary);
-      font-size: 0.875rem;
-      font-weight: 500;
-      margin-top: var(--space-xs);
-    }
-
-    /* Quick jump navigation */
-    .toc-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      margin-top: var(--space-xl);
-    }
-
-    .toc-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      min-height: 44px;
-      padding: 0 var(--space-md);
-      background: var(--surface-container-low);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-    }
-
-    .toc-link:hover {
-      background: var(--surface-container);
-      border-color: var(--outline);
-    }
-
-    /* Buttons & Controls */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      min-height: 44px;
-      padding: 0 var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--rule-sumi);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-      font-size: 0.9375rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-    }
-
-    .btn:hover {
-      background: var(--surface-container-high);
-    }
-
-    .btn.is-active, .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    .btn-primary:hover {
-      background: var(--secondary);
-      border-color: var(--secondary);
-    }
-
-    .btn-subtle {
-      border: var(--rule-linen);
-      background: var(--surface-container-low);
-      color: var(--on-surface);
-    }
-
-    .btn-subtle:hover {
-      background: var(--surface-container);
-      border-color: var(--outline);
-    }
-
-    .btn-subtle.is-active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    /* Section 1: Spatial Schematic Map */
-    .map-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .map-canvas-wrap {
-      background: var(--surface-container-low);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-    }
-
-    .osaka-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .map-zone-btn {
-      cursor: pointer;
-      transition: opacity var(--dur-short) var(--ease-out);
-    }
-
-    .map-zone-btn:hover .zone-ring {
-      stroke-width: 2.5;
-    }
-
-    .zone-selector-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-top: var(--space-md);
-    }
-
-    .zone-pill {
-      min-height: 44px;
-      padding: 0 var(--space-sm);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      background: var(--background);
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
-    }
-
-    .zone-pill:hover {
-      background: var(--surface-container);
-    }
-
-    .zone-pill.is-active {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-
-    .zone-inspector {
-      background: var(--surface-container-low);
-      border-left: var(--rule-sumi-left);
-      border-radius: var(--rounded);
+    .intro-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
       padding: var(--space-lg);
-    }
-
-    .zone-meta-list {
-      list-style: none;
-      padding: 0;
-      margin: var(--space-md) 0 0;
       display: grid;
-      gap: var(--space-sm);
-    }
-
-    .zone-meta-list li {
-      padding-top: var(--space-sm);
-      border-top: var(--rule-linen);
-      font-size: 0.9375rem;
-    }
-
-    /* Section 2: 7-Day Itinerary & Journal */
-    .filter-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
       gap: var(--space-md);
-      margin-bottom: var(--space-xl);
     }
 
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-    }
-
-    .days-stack {
+    /* Strategy Guides Grid */
+    .guide-stack {
       display: grid;
       gap: var(--space-xl);
     }
-
-    .day-entry {
-      background: var(--surface-container-low);
-      border-left: var(--rule-sumi-left);
-      border-radius: var(--rounded);
+    .guide-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-linen);
       padding: var(--space-lg);
-      transition: opacity var(--dur-long) var(--ease-out);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .guide-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .guide-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .guide-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .guide-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .guide-two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
-    .day-entry.is-highlight-pass {
-      border-left: var(--rule-moss-left);
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .check-list li {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+    }
+    .check-icon {
+      color: var(--secondary);
+      margin-top: 3px;
     }
 
-    .day-entry.is-highlight-usj {
+    /* SVG Diagram Card */
+    .diagram-box {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Pass ROI Simulator */
+    .roi-box {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .roi-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
       border-left: var(--rule-cinnabar-left);
     }
+    .roi-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .roi-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .roi-stat-val.is-cinnabar { color: var(--tertiary); }
+    .roi-stat-val.is-moss { color: var(--secondary); }
 
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .roi-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .roi-toggle:hover {
+      background-color: var(--surface-container);
+    }
+    .roi-toggle[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .roi-toggle-left {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .roi-box-mark {
+      width: 16px;
+      height: 16px;
+      border: 1px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--background);
+    }
+    .roi-toggle[aria-pressed="true"] .roi-box-mark {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .roi-price {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* USJ Timeline Flow */
+    .usj-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .usj-step {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .usj-step.is-bonus {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .usj-step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .usj-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .usj-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .usj-step.is-bonus .usj-tag {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .usj-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .usj-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Day Filter / Jump Strip */
+    .day-jump-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .day-jump-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .day-jump-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Daily Journal Cards (All visible by default!) */
+    .days-list {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .day-card {
+      background-color: var(--background);
+      border-top: 2px solid var(--outline);
+      border-bottom: var(--rule-linen);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
     .day-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
       gap: var(--space-md);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--rule-linen);
     }
-
-    .day-badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
+    .day-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: 0.08em;
       margin-bottom: var(--space-xs);
     }
-
-    .tag-square {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.15rem 0.5rem;
-      border: var(--rule-linen);
-      background: var(--background);
-      border-radius: var(--rounded);
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--secondary);
-    }
-
-    .tag-square.is-cinnabar {
-      border-color: var(--tertiary);
-      color: var(--tertiary);
-    }
-
     .day-title {
       font-family: var(--font-headline);
       font-weight: 600;
-      font-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.55rem);
-      line-height: 1.3;
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      line-height: 1.25;
       margin: 0;
-    }
-
-    .day-spend-box {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .day-spend-value {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: 1.25rem;
-      font-variant-numeric: lining-nums tabular-nums;
       color: var(--on-surface);
+    }
+    .day-spend-badge {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+    .day-spend-badge strong {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--tertiary);
+      margin-left: var(--space-xs);
     }
 
     .day-body-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: var(--space-lg);
-      margin-top: var(--space-lg);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    @container (max-width: 720px) {
+      .day-body-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
     }
 
-    .timeline-list {
+    .journal-prose {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .journal-prose p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .journal-highlight {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .journal-highlight strong {
+      color: var(--secondary);
+    }
+
+    .day-side-column {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .schedule-box {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .sub-box-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-xs);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .timeline-ul {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 0.5rem;
+      gap: 6px;
+      font-size: 0.875rem;
     }
-
-    .timeline-item {
+    .timeline-ul li {
       display: grid;
-      grid-template-columns: 98px minmax(0, 1fr);
+      grid-template-columns: 96px minmax(0, 1fr);
       gap: var(--space-sm);
       align-items: baseline;
-      font-size: 0.9375rem;
-      padding-bottom: 0.45rem;
-      border-bottom: var(--rule-linen);
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--outline-variant);
     }
-
-    .timeline-item:last-child {
+    .timeline-ul li:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
+    .t-time {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
 
-    .timeline-time {
+    .mini-expense-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 4px;
+      font-size: 0.875rem;
+    }
+    .mini-expense-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: 3px 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .mini-expense-list li:last-child {
+      border-bottom: none;
+    }
+    .mini-amt {
       font-family: var(--font-label);
       font-size: 0.8125rem;
-      color: var(--secondary);
+      color: var(--on-surface);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    .journal-notes {
+    /* Budget & Charts Section */
+    .charts-grid {
       display: grid;
-      gap: var(--space-sm);
-      align-content: start;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .chart-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 290px;
     }
 
-    .journal-quote {
-      background: var(--background);
-      border-left: 2px solid var(--outline-variant);
-      padding: var(--space-sm) var(--space-md);
-      font-size: 0.95rem;
+    /* Filterable Expense Ledger */
+    .ledger-controls {
+      background-color: var(--surface-container-low);
+      padding: var(--space-md);
+      border: var(--rule-linen);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .control-input, .control-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
       color: var(--on-surface);
-      margin: 0;
+      font-size: 0.9375rem;
+    }
+    .control-select {
+      padding-right: var(--space-lg);
+    }
+    .btn-reset {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .btn-reset:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
     }
 
-    .journal-takeaway {
-      font-size: 0.9rem;
-      color: var(--secondary);
-      font-weight: 500;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.45rem;
-    }
-
-    .day-drawer-bar {
-      margin-top: var(--space-md);
-      padding-top: var(--space-md);
-      border-top: var(--rule-linen);
+    .ledger-summary-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: var(--space-sm);
-    }
-
-    .day-expense-panel {
-      margin-top: var(--space-md);
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-    }
-
-    .day-expense-panel[hidden] {
-      display: none;
-    }
-
-    .mini-ledger {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    .mini-ledger th {
-      text-align: left;
-      padding: 0.45rem 0.5rem;
-      border-top: var(--rule-sumi);
-      border-bottom: var(--rule-sumi);
-      font-weight: 600;
-      font-size: 0.8125rem;
-      color: var(--secondary);
-    }
-
-    .mini-ledger th.num, .mini-ledger td.num {
-      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
       font-family: var(--font-label);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+      font-size: var(--label-size);
     }
-
-    .mini-ledger td {
-      padding: 0.45rem 0.5rem;
-      border-bottom: var(--rule-linen);
-    }
-
-    .mini-ledger tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* Section 3: Practical Family Guides */
-    .guides-stack {
-      display: grid;
-      gap: var(--space-2xl);
-    }
-
-    .guide-block {
-      background: var(--surface-container-low);
-      border-left: var(--rule-sumi-left);
-      border-radius: var(--rounded);
-      padding: var(--space-xl);
-    }
-
-    .guide-block.is-moss {
-      border-left: var(--rule-moss-left);
-    }
-
-    .guide-block.is-cinnabar {
-      border-left: var(--rule-cinnabar-left);
-    }
-
-    .guide-header {
-      margin-bottom: var(--space-lg);
-      padding-bottom: var(--space-md);
-      border-bottom: var(--rule-linen);
-    }
-
-    .guide-title {
+    .ledger-total-figure {
       font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem);
-      margin: var(--space-xs) 0 0;
-    }
-
-    .pros-cons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-md);
-    }
-
-    .guide-subcard {
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-    }
-
-    .guide-subcard h4 {
-      font-family: var(--font-headline);
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 0 0 var(--space-sm);
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .clean-list {
-      margin: 0;
-      padding-left: 1.15rem;
-      display: grid;
-      gap: 0.45rem;
-      font-size: 0.9375rem;
-    }
-
-    /* Amazing Pass Simulator */
-    .pass-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-
-    .pass-checklist {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-      gap: var(--space-sm);
-    }
-
-    .pass-check-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      min-height: 44px;
-      padding: 0.5rem 0.75rem;
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
-    }
-
-    .pass-check-item:hover {
-      border-color: var(--outline);
-    }
-
-    .pass-check-left {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .pass-check-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--secondary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .pass-result-panel {
-      background: var(--background);
-      border-left: var(--rule-moss-left);
-      border-top: var(--rule-linen);
-      border-right: var(--rule-linen);
-      border-bottom: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-    }
-
-    .pass-metric-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 0.45rem 0;
-      border-bottom: var(--rule-linen);
-      font-size: 0.95rem;
-    }
-
-    .pass-metric-row:last-of-type {
-      border-bottom: none;
-    }
-
-    .pass-verdict-box {
-      margin-top: var(--space-md);
-      padding: var(--space-md);
-      background: var(--surface-container-low);
-      border-radius: var(--rounded);
-      font-size: 0.9375rem;
-      font-weight: 500;
-    }
-
-    /* USJ 8-Ride Sequence */
-    .usj-sequence-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-
-    .usj-step-card {
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      display: grid;
-      gap: 0.3rem;
-      align-content: start;
-    }
-
-    .usj-step-num {
-      font-family: var(--font-label);
-      font-size: 0.75rem;
+      font-size: 1.25rem;
       font-weight: 600;
       color: var(--tertiary);
     }
 
-    .usj-step-name {
-      font-weight: 600;
-      font-size: 0.975rem;
-      color: var(--on-surface);
-    }
-
-    .usj-step-note {
-      font-size: 0.85rem;
-      color: var(--on-surface-variant);
-    }
-
-    /* Section 4: Budget Overview & Ledger */
-    .chart-panel {
-      background: var(--surface-container-low);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-      margin-top: var(--space-xl);
-    }
-
-    .chart-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-md);
-      margin-bottom: var(--space-md);
-    }
-
-    .chart-container {
-      position: relative;
-      min-height: 330px;
-      height: 340px;
-      width: 100%;
-    }
-
-    .ledger-panel {
-      margin-top: var(--space-xl);
-      background: var(--surface-container-low);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
-    }
-
-    .ledger-controls {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr) minmax(0, 1fr);
-      gap: var(--space-md);
-      align-items: end;
-      margin-bottom: var(--space-lg);
-    }
-
-    .field-group {
-      display: grid;
-      gap: 0.35rem;
-    }
-
-    .field-label {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--secondary);
-    }
-
-    .field-input, .field-select {
-      min-height: 44px;
-      padding: 0.5rem 0.75rem;
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      width: 100%;
-    }
-
-    .field-select {
-      padding-right: 2rem;
-    }
-
-    .field-input:focus, .field-select:focus {
-      border-color: var(--outline);
-    }
-
     .table-scroll {
+      width: 100%;
       overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
     }
-
-    .kiln-table {
+    table.ledger-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.9375rem;
-    }
-
-    .kiln-table th {
       text-align: left;
-      padding: 0.65rem 0.6rem;
-      border-top: var(--rule-sumi);
-      border-bottom: var(--rule-sumi);
-      font-size: 0.8125rem;
+    }
+    table.ledger-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
       font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    table.ledger-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    table.ledger-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .td-num {
+      font-family: var(--font-label);
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+    .cat-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
       color: var(--secondary);
       white-space: nowrap;
     }
 
-    .kiln-table th.num, .kiln-table td.num {
-      text-align: right;
-      font-family: var(--font-label);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .kiln-table td {
-      padding: 0.6rem;
-      border-bottom: var(--rule-linen);
-      vertical-align: top;
-    }
-
-    .ledger-summary-bar {
+    /* Footer */
+    .site-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: var(--space-md);
-      padding: var(--space-sm) 0 var(--space-md);
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       color: var(--on-surface-variant);
     }
 
-    /* Footer */
-    .colophon-footer {
-      margin-top: var(--space-3xl);
-      padding-top: var(--space-xl);
-      border-top: var(--rule-sumi);
-      display: grid;
-      gap: var(--space-md);
-    }
-
-    /* Reveal animation */
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
-    }
-
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 820px) {
-      .map-grid,
-      .day-body-grid,
-      .pass-layout,
-      .ledger-controls {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* Mobile breakpoint */
     @media (max-width: 640px) {
-      .page-shell {
-        padding: var(--space-lg) var(--space-md) var(--space-2xl);
-      }
-      .masthead-top {
-        flex-direction: row;
-      }
-      .guide-block, .day-entry {
+      .page-grid {
         padding: var(--space-md);
+        gap: var(--space-lg);
       }
-      .timeline-item {
-        grid-template-columns: 1fr;
-        gap: 0.15rem;
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
       }
-      .day-spend-box {
-        text-align: left;
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        text-orientation: mixed;
+        padding: 0.375rem 0.625rem;
+        letter-spacing: 0.14em;
+      }
+      .roi-summary-bar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-ul li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
       }
     }
 
@@ -1038,1102 +927,991 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal-item {
-        opacity: 1;
-        transform: none;
-      }
     }
   </style>
 </head>
 <body>
-
-  <main class="page-shell">
-    <!-- MASTHEAD -->
+  <main class="page-grid">
+    <!-- 1. Masthead -->
     <header class="masthead">
-      <div class="masthead-top">
-        <div class="masthead-title-wrap">
-          <span class="mono-kicker">OSAKA FAMILY TRAVELOGUE &amp; GUIDEBOOK · 2026.02.05 – 02.11</span>
-          <h1 class="display-title">2026 農曆年前大阪七日遊</h1>
-          <p class="subhead-moss">從心齋橋靜巷出發的親子冬旅手帳：七日走逛回憶、四大類花費結算與實戰攻略</p>
+      <div>
+        <p class="kicker">
+          <i data-lucide="notebook-pen" style="width:15px;height:15px;" aria-hidden="true"></i>
+          <span>2026.02.05 – 02.11 · 大阪親子七日手帳與攻略</span>
+        </p>
+        <h1 class="display">2026 農曆年前大阪七日遊</h1>
+        <p class="subhead-moss">從小學畢業時的心願出發，一家三口在微雪與串炸香氣裡完成的七天六夜自由行。既是阿丁寫給家人的生活紀念誌，也是一份不買快速通關、精打細算卻玩好玩滿的實戰指南。</p>
+        <div class="meta-strip">
+          <span class="meta-item"><i data-lucide="feather" style="width:14px;height:14px;" aria-hidden="true"></i>作者：<strong>阿丁</strong></span>
+          <span class="meta-item"><i data-lucide="users" style="width:14px;height:14px;" aria-hidden="true"></i>同行：<strong>阿丁、大一媽、大一（一家三口）</strong></span>
+          <span class="meta-item"><i data-lucide="bed-double" style="width:14px;height:14px;" aria-hidden="true"></i>住宿：<strong>Henn na Hotel 心齋橋六晚</strong></span>
+          <span class="meta-item"><i data-lucide="wallet" style="width:14px;height:14px;" aria-hidden="true"></i>全趟總花費：<strong>NT$102,333</strong></span>
         </div>
-        <div class="seal-stamp" aria-label="作者印記：阿丁旅誌貳零貳陸">阿丁旅誌・貳零貳陸</div>
       </div>
-
-      <div class="colophon-strip">
-        <span class="colophon-item"><i data-lucide="pen-line" width="16" height="16" aria-hidden="true"></i> 作者署名：<strong>阿丁</strong></span>
-        <span class="colophon-item"><i data-lucide="users" width="16" height="16" aria-hidden="true"></i> 同行成員：<strong>阿丁、大一、大一媽（共 3 人）</strong></span>
-        <span class="colophon-item"><i data-lucide="bed-double" width="16" height="16" aria-hidden="true"></i> 連住據點：<strong>Henn na Hotel 心齋橋（6 晚）</strong></span>
-        <span class="colophon-item"><i data-lucide="plane" width="16" height="16" aria-hidden="true"></i> 航班組合：<strong>去程華航早班／回程虎航午班</strong></span>
-      </div>
-
-      <p class="lede-paragraph">
-        原本從大一小六畢業就許下的心願——帶他走進大阪環球影城的超級任天堂世界，終於在 2026 年農曆年前成行。這趟七天六夜沒有趕場的壓力，前段靠著「大阪周遊卡二日券」把通天閣、大阪城與海灣設施玩到回本，中段遇上飄雪的環球影城意外用一般門票連玩八項設施，後段則走進木津市場、天神橋筋與黑門市場慢慢吃逛。這裡完整整理了我們一家三口的逐日手帳、每一筆透明花費，以及可讓親子旅人直接套用的實戰筆記。
-      </p>
-
-      <div class="kpi-grid">
-        <article class="washi-card">
-          <span class="cjk-label card-kicker">三人七日總花費</span>
-          <p class="value">NT$ 102,333</p>
-          <div class="note">平均每人約 NT$ 34,111（含機酒與採買）</div>
-        </article>
-        <article class="washi-card is-moss">
-          <span class="cjk-label card-kicker">大阪周遊卡二日券戰績</span>
-          <p class="value">NT$ 2,980 價值</p>
-          <div class="note">票價 NT$ 940／人，10 項設施回本逾 3 倍</div>
-        </article>
-        <article class="washi-card is-cinnabar">
-          <span class="cjk-label card-kicker">環球影城免快通</span>
-          <p class="value">8 項設施達陣</p>
-          <div class="note">巧用單人通道＋飄雪日應變，含二刷哈利波特</div>
-        </article>
-        <article class="washi-card">
-          <span class="cjk-label card-kicker">住宿連住成本</span>
-          <p class="value">NT$ 17,897</p>
-          <div class="note">6 晚含手製飯糰早餐、午茶與晚間自製調酒</div>
-        </article>
-      </div>
-
-      <nav class="toc-nav" aria-label="章節快速導覽">
-        <a class="toc-link" href="#sec-map"><i data-lucide="compass" width="16" height="16" aria-hidden="true"></i> 空間分區與動線</a>
-        <a class="toc-link" href="#sec-itinerary"><i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i> 七日行程與遊記回顧</a>
-        <a class="toc-link" href="#sec-guides"><i data-lucide="map-pinned" width="16" height="16" aria-hidden="true"></i> 親子自由行三大攻略</a>
-        <a class="toc-link" href="#sec-budget"><i data-lucide="calculator" width="16" height="16" aria-hidden="true"></i> 四大類花費預算總覽</a>
-      </nav>
+      <div class="seal-stamp" aria-label="大阪七日紀行印記">大阪七日紀行</div>
     </header>
 
-    <!-- SECTION 1: SPATIAL SCHEMATIC MAP -->
-    <section id="sec-map" class="chapter-section reveal-item">
-      <div class="section-header-block">
-        <span class="mono-kicker">CHAPTER 01 · SPATIAL OVERVIEW</span>
-        <h2 class="section-heading">從心齋橋出發的五個生活半徑</h2>
-        <p class="prose-muted">我們把六晚都定在心齋橋站旁，每天像放射線一樣往東西南北移動；點選下方地圖區塊或區域標籤，可快速對照各區去過的天數與交通心法。</p>
+    <!-- Quick Navigation -->
+    <nav class="quick-nav" aria-label="頁面章節導覽">
+      <a class="nav-link is-primary" href="#sec-guides">
+        <i data-lucide="compass" style="width:15px;height:15px;" aria-hidden="true"></i>
+        <span>三大親子實戰攻略</span>
+      </a>
+      <a class="nav-link" href="#sec-itinerary">
+        <i data-lucide="calendar-days" style="width:15px;height:15px;" aria-hidden="true"></i>
+        <span>七日行程與遊記回顧</span>
+      </a>
+      <a class="nav-link" href="#sec-budget">
+        <i data-lucide="pie-chart" style="width:15px;height:15px;" aria-hidden="true"></i>
+        <span>四大類花費總覽 ($102,333)</span>
+      </a>
+      <a class="nav-link" href="#sec-ledger">
+        <i data-lucide="list-filter" style="width:15px;height:15px;" aria-hidden="true"></i>
+        <span>全趟 67 筆支出明細</span>
+      </a>
+    </nav>
+
+    <!-- Intro + Key Figures -->
+    <section aria-label="旅程緣起與核心數據">
+      <div class="intro-box">
+        <p class="prose-lead">
+          原本早在去年大一國小畢業的暑假，就想帶他去大阪環球影城看任天堂世界；中間因排了花蓮小旅行與臨時的圍棋賽而順延，終於在多位好友的建議與協助下，趕在 2026 年農曆年前成行。我們選擇連住六晚心齋橋的商務型奇特飯店、善用「大阪周遊卡二日券」把景點一次刷滿，並在飄著細雪的週日挑戰「不買快速通關」玩遍 8 項環球影城設施。
+        </p>
       </div>
 
-      <div class="map-grid">
-        <div class="map-canvas-wrap">
-          <svg class="osaka-svg" viewBox="0 0 640 420" role="img" aria-label="大阪七日親子行程五大分區示意圖">
-            <!-- Sea / Osaka Bay -->
-            <rect x="0" y="0" width="165" height="420" fill="var(--surface-container)" />
-            <text x="26" y="42" font-family="var(--font-label)" font-size="11" fill="var(--secondary)" letter-spacing="0.14em">OSAKA BAY</text>
-            <text x="26" y="60" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">大阪灣海域</text>
-
-            <!-- Land base -->
-            <rect x="165" y="0" width="475" height="420" fill="var(--background)" />
-
-            <!-- Rivers (stylized Yodo & Dotonbori lines) -->
-            <path d="M 165 115 Q 320 95 640 68" fill="none" stroke="var(--outline-variant)" stroke-width="10" />
-            <path d="M 165 255 L 470 255 Q 520 255 565 215" fill="none" stroke="var(--outline-variant)" stroke-width="4" />
-
-            <!-- Transit connection spokes from Shinsaibashi Base (355, 232) -->
-            <line x1="355" y1="232" x2="125" y2="155" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
-            <line x1="355" y1="232" x2="128" y2="310" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
-            <line x1="355" y1="232" x2="495" y2="145" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
-            <line x1="355" y1="232" x2="355" y2="338" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="4 4" />
-
-            <!-- Airport link note at bottom -->
-            <line x1="355" y1="338" x2="355" y2="395" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="3 3" />
-            <text x="366" y="396" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">↓ 南海急行至天下茶屋站轉地鐵 ⇄ 關西機場 KIX</text>
-
-            <!-- Zone 5: USJ -->
-            <g class="map-zone-btn" onclick="selectZone('usj')" tabindex="0" role="button" aria-label="檢視環球影城區域">
-              <circle class="zone-ring" cx="125" cy="155" r="24" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.75" />
-              <text x="125" y="159" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">USJ</text>
-              <text x="125" y="196" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">環球影城</text>
-              <text x="125" y="212" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">DAY 04</text>
-            </g>
-
-            <!-- Zone 4: Tempozan Bay -->
-            <g class="map-zone-btn" onclick="selectZone('bay')" tabindex="0" role="button" aria-label="檢視天保山與咲洲區域">
-              <circle class="zone-ring" cx="128" cy="310" r="24" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.75" />
-              <text x="128" y="314" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">PORT</text>
-              <text x="128" y="351" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">天保山・咲洲</text>
-              <text x="128" y="367" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">DAY 03</text>
-            </g>
-
-            <!-- Zone 3: Osaka Castle & Tenjinbashi -->
-            <g class="map-zone-btn" onclick="selectZone('castle')" tabindex="0" role="button" aria-label="檢視大阪城與天神橋筋區域">
-              <circle class="zone-ring" cx="495" cy="145" r="25" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.75" />
-              <text x="495" y="149" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">CASTLE</text>
-              <text x="495" y="187" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">大阪城・天神橋筋</text>
-              <text x="495" y="203" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">DAY 02 · 03 · 05</text>
-            </g>
-
-            <!-- Zone 1: Central Base (Shinsaibashi / Dotonbori / Kuromon) -->
-            <g class="map-zone-btn" onclick="selectZone('central')" tabindex="0" role="button" aria-label="檢視心齋橋與道頓堀大本營">
-              <circle class="zone-ring" cx="355" cy="232" r="28" fill="var(--primary)" stroke="var(--primary)" stroke-width="2" />
-              <text x="355" y="229" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-primary)">BASE</text>
-              <text x="355" y="244" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-primary)">心齋橋</text>
-              <text x="440" y="232" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">道頓堀・黑門市場</text>
-              <text x="440" y="248" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">DAY 01 · 02 · 05 · 06</text>
-            </g>
-
-            <!-- Zone 2: Shinsekai & Kizu Market -->
-            <g class="map-zone-btn" onclick="selectZone('south')" tabindex="0" role="button" aria-label="檢視新世界與木津市場區域">
-              <circle class="zone-ring" cx="355" cy="338" r="23" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.75" />
-              <text x="355" y="342" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">SOUTH</text>
-              <text x="435" y="335" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">新世界・木津市場</text>
-              <text x="435" y="351" font-family="var(--font-label)" font-size="10" fill="var(--secondary)">DAY 02 · 05</text>
-            </g>
-          </svg>
-
-          <div class="zone-selector-list" role="group" aria-label="選擇地圖分區">
-            <button type="button" class="zone-pill is-active" data-zone="central" onclick="selectZone('central')">心齋橋・黑門・梅田</button>
-            <button type="button" class="zone-pill" data-zone="south" onclick="selectZone('south')">新世界・通天閣・木津</button>
-            <button type="button" class="zone-pill" data-zone="castle" onclick="selectZone('castle')">大阪城・天神橋・今昔館</button>
-            <button type="button" class="zone-pill" data-zone="bay" onclick="selectZone('bay')">天保山・海遊館・咲洲</button>
-            <button type="button" class="zone-pill" data-zone="usj" onclick="selectZone('usj')">環球影城 USJ</button>
-          </div>
-        </div>
-
-        <aside class="zone-inspector" id="zone-inspector" aria-live="polite">
-          <span class="mono-kicker" id="zi-kicker">BASE CAMP · DAY 01 / 02 / 05 / 06</span>
-          <h3 class="guide-title" id="zi-title">心齋橋・道頓堀・黑門市場大本營</h3>
-          <p class="prose-muted" id="zi-desc" style="margin-top: 0.5rem;">
-            六晚下榻於心齋橋商店街旁的靜巷，步行即可銜接大丸百貨寶可夢中心、PARCO 橡子共和國、道頓堀水上觀光船與唐吉訶德，吃宵夜或回飯店放戰利品都非常從容。
-          </p>
-          <ul class="zone-meta-list" id="zi-list">
-            <li><strong>交通心法：</strong>往返關西機場可搭南海電鐵急行至「天下茶屋站」，單一出口直接轉乘大阪地鐵，避開難波站迷宮。</li>
-            <li><strong>重點亮點：</strong>鶴丸饂飩本舖、鶴橋風月大阪燒、黑門市場小吃巡禮、難波八阪神社、一蘭拉麵。</li>
-            <li><strong>親子提示：</strong>逛累隨時可帶戰利品回飯店休整，晚上直接享用飯店免費調酒配超商熟食。</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <!-- SECTION 2: 7-DAY ITINERARY & JOURNAL -->
-    <section id="sec-itinerary" class="chapter-section reveal-item">
-      <div class="section-header-block">
-        <span class="mono-kicker">CHAPTER 02 · SEVEN-DAY CHRONICLE</span>
-        <h2 class="section-heading">七天六夜的冬日步行紀錄</h2>
-        <p class="prose-muted">按時間軸還原每天的移動路線、阿丁一家三口的真實心情，以及當日現場支出明細。行前預約與同行親友皆已依原則匿名或保留隱私。</p>
-      </div>
-
-      <div class="filter-toolbar">
-        <div class="filter-group" role="group" aria-label="篩選行程天數類型">
-          <button type="button" class="btn btn-subtle is-active" data-day-filter="all" onclick="filterDays('all')">全部七天 (7)</button>
-          <button type="button" class="btn btn-subtle" data-day-filter="pass" onclick="filterDays('pass')">周遊卡回本日 (Day 2–3)</button>
-          <button type="button" class="btn btn-subtle" data-day-filter="usj" onclick="filterDays('usj')">環球影城日 (Day 4)</button>
-          <button type="button" class="btn btn-subtle" data-day-filter="market" onclick="filterDays('market')">慢活採買日 (Day 1, 5–7)</button>
-        </div>
-        <button type="button" class="btn btn-subtle" id="toggle-all-drawers-btn" onclick="toggleAllDrawers()">
-          <i data-lucide="receipt" width="16" height="16" aria-hidden="true"></i>
-          <span>展開全部當日花費明細</span>
-        </button>
-      </div>
-
-      <div class="days-stack" id="days-container"></div>
-    </section>
-
-    <!-- SECTION 3: PRACTICAL FAMILY GUIDES -->
-    <section id="sec-guides" class="chapter-section reveal-item">
-      <div class="section-header-block">
-        <span class="mono-kicker">CHAPTER 03 · PRACTICAL FIELD MANUAL</span>
-        <h2 class="section-heading">給親子自由行旅人的三個實戰備忘</h2>
-        <p class="prose-muted">把這趟親身驗證最省時、最划算的三個關鍵決策拆解整理：住宿選擇、大阪周遊卡精算邏輯，以及不買快速通關暢玩環球影城 8 項設施的方法。</p>
-      </div>
-
-      <div class="guides-stack">
-        <!-- GUIDE 1: ACCOMMODATION -->
-        <article class="guide-block">
-          <div class="guide-header">
-            <span class="mono-kicker">GUIDE 01 · ACCOMMODATION REVIEW</span>
-            <h3 class="guide-title">住宿心得｜Henn na Hotel Osaka Shinsaibashi（心齋橋站）</h3>
-          </div>
-          <p class="prose">
-            透過朋友推薦提早於飯店官網訂房，三人房連住 6 晚（02/05–02/11）共 85,822 日圓（換算台幣 NT$ 17,897，平均每晚不到 NT$ 3,000）。地點藏在心齋橋商店街旁的安靜巷弄，逛完藥妝或買好 Skechers 幾分鐘就能放回房間，對帶著孩子走整天的親子客非常友善。
-          </p>
-          <div class="pros-cons-grid">
-            <div class="guide-subcard">
-              <h4><i data-lucide="sparkles" width="17" height="17" aria-hidden="true"></i> 省錢又暖心的附加服務</h4>
-              <ul class="clean-list">
-                <li><strong>免費手製早餐：</strong>每天現場製作熱呼呼的三角飯糰（每人 2 顆）與味噌湯，另有小麵包；沒吃完還能打包帶去大阪城野餐或路上充饑，幾乎省下全趟早餐費。</li>
-                <li><strong>下午茶與夜間調酒：</strong>下午提供免費餅乾與飲料，晚上提供免費自製調酒，Day 1 之後我們完全不必在外面買酒。</li>
-                <li><strong>泡澡大浴缸：</strong>走完兩萬步回房還能好好泡個熱水澡，是冬天旅行的救贖。</li>
-              </ul>
-            </div>
-            <div class="guide-subcard">
-              <h4><i data-lucide="alert-circle" width="17" height="17" aria-hidden="true"></i> 空間實況與機場轉乘建議</h4>
-              <ul class="clean-list">
-                <li><strong>房型空間誠實說：</strong>三人房是一張大床，空間不算寬敞；兩個 26 吋行李箱可以同時完全攤平，但打開後室內走道會變得比較擁擠。</li>
-                <li><strong>避開難波迷宮路線：</strong>從關西機場搭南海電鐵急行線到「天下茶屋站」，出站後單一入口即可轉大阪地鐵直達心齋橋，比在難波轉車輕鬆很多。</li>
-                <li><strong>連住不換房的餘裕：</strong>後半段 Day 5–6 睡到自然醒，隨時可回房放戰利品再出門。</li>
-              </ul>
-            </div>
-          </div>
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="washi-card is-cinnabar">
+          <span class="washi-label"><i data-lucide="coins" style="width:14px;height:14px;" aria-hidden="true"></i>三人七日總結算</span>
+          <div class="washi-value is-accent">NT$102,333</div>
+          <span class="washi-note">平均每人 $34,111；含機加酒、網卡、票券、交通、餐飲與購物伴手禮</span>
         </article>
-
-        <!-- GUIDE 2: OSAKA AMAZING PASS -->
-        <article class="guide-block is-moss">
-          <div class="guide-header">
-            <span class="mono-kicker">GUIDE 02 · OSAKA AMAZING PASS SIMULATOR</span>
-            <h3 class="guide-title">大阪周遊卡二日券玩法｜NT$ 940 玩出 NT$ 2,980 價值</h3>
-          </div>
-          <p class="prose">
-            我們在 Klook 購入大阪周遊卡二日券（NT$ 940／人，三人共 NT$ 2,820），集中安排在 Day 2 與 Day 3 使用。除了這兩天地鐵免費無限搭乘外，光單算入場景點與遊船原價就高達 NT$ 2,980／人，更別提在大阪城天守閣直接繞過排隊買票人潮的爽快感！勾選下方景點，試算你自己的行程能不能回本：
-          </p>
-
-          <div class="pass-layout" style="margin-top: var(--space-lg);">
-            <div>
-              <span class="cjk-label" style="display:block; margin-bottom: var(--space-sm);">點選計畫造訪的周遊卡設施（預設為阿丁一家兩日實戰清單）：</span>
-              <div class="pass-checklist" id="pass-checklist"></div>
-              <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-sm);">
-                <button type="button" class="btn btn-subtle" onclick="setPassPreset('all')">全選實戰 10 項</button>
-                <button type="button" class="btn btn-subtle" onclick="setPassPreset('day2')">僅選 Day 2 路線</button>
-                <button type="button" class="btn btn-subtle" onclick="setPassPreset('clear')">清空重選</button>
-              </div>
-            </div>
-
-            <div class="pass-result-panel" aria-live="polite">
-              <span class="mono-kicker">PASS VALUE CALCULATOR</span>
-              <h4 style="font-family: var(--font-headline); font-size: 1.2rem; margin: 0.25rem 0 0.75rem;">每人票價回本試算</h4>
-              <div class="pass-metric-row">
-                <span>已選設施數</span>
-                <strong class="num-tabular" id="pass-count">10 項</strong>
-              </div>
-              <div class="pass-metric-row">
-                <span>單買門票原價合計</span>
-                <strong class="num-tabular" id="pass-raw-total">NT$ 2,980</strong>
-              </div>
-              <div class="pass-metric-row">
-                <span>周遊卡二日券成本</span>
-                <strong class="num-tabular">NT$ 940</strong>
-              </div>
-              <div class="pass-metric-row">
-                <span>每人淨省（未含地鐵）</span>
-                <strong class="num-tabular" id="pass-savings" style="color: var(--positive);">+NT$ 2,040</strong>
-              </div>
-              <div class="pass-metric-row">
-                <span>一家三口合計省下</span>
-                <strong class="num-tabular" id="pass-family-savings" style="color: var(--positive);">+NT$ 6,120</strong>
-              </div>
-              <div class="pass-verdict-box" id="pass-verdict">
-                已大幅超過二日券票價（回本率 317%），加上兩天大阪地鐵免費搭乘，CP 值極高！
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- GUIDE 3: USJ WITHOUT EXPRESS PASS -->
-        <article class="guide-block is-cinnabar">
-          <div class="guide-header">
-            <span class="mono-kicker">GUIDE 03 · USJ NO-EXPRESS PLAYBOOK</span>
-            <h3 class="guide-title">環球影城免快通攻略｜僅買一般門票暢玩 8 項設施</h3>
-          </div>
-          <p class="prose">
-            我們 3 人僅購買 Klook 一般門票（共 NT$ 5,737），沒有額外加購高價的快速通關，但在精準選日與彈性調度下，從 08:50 入園到 19:45 離園，共玩了 8 種設施（還包含二刷哈利波特與連玩兩次咚奇剛！）。以下為當天的實戰順序與四大心法：
-          </p>
-
-          <div class="usj-sequence-grid" style="margin-top: var(--space-lg);">
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 01 · 08:50</span>
-              <span class="usj-step-name">哈利波特禁忌之旅</span>
-              <span class="usj-step-note">入園立刻直衝，排不到 20 分鐘順利搭上。</span>
-            </div>
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 02 · 上午飄雪</span>
-              <span class="usj-step-name">大白鯊</span>
-              <span class="usj-step-note">看 App 翼龍排 40 分果斷跳過，改玩排不到 10 分的大白鯊。</span>
-            </div>
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 03 · 幾乎免排</span>
-              <span class="usj-step-name">侏儸紀公園乘船遊</span>
-              <span class="usj-step-note">雪勢變大人潮減少幾乎免排；建議穿防潑水外套。</span>
-            </div>
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 04 · 單人通道</span>
-              <span class="usj-step-name">瑪利歐賽車（庫巴挑戰書）</span>
-              <span class="usj-step-note">當日免抽券自由入場，一般 60 分改排單人通道約 20 分。</span>
-            </div>
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 05 · 連玩 2 次</span>
-              <span class="usj-step-name">咚奇剛的瘋狂礦車</span>
-              <span class="usj-step-note">奇諾比奧午餐後遇試車停等約 1 小時，因途中暫停獲補償再坐一次。</span>
-            </div>
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 06 · 單人通道</span>
-              <span class="usj-step-name">小小兵瘋狂乘車遊</span>
-              <span class="usj-step-note">一般排 50 分，走單人通道僅約 10 分鐘即體驗。</span>
-            </div>
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 07 · 意外紅利</span>
-              <span class="usj-step-name">鷹馬飛行 → 二刷哈利波特</span>
-              <span class="usj-step-note">因體型安全扣無法下壓被請下車，獲贈 2 張單項快通券給母子二刷禁忌之旅。</span>
-            </div>
-            <div class="usj-step-card">
-              <span class="usj-step-num">RIDE 08 · 閉園前</span>
-              <span class="usj-step-name">小小兵瘋狂任務</span>
-              <span class="usj-step-note">成為大壞蛋之路不用排隊直接入場，射擊到雙手快抽筋收尾。</span>
-            </div>
-          </div>
-
-          <div class="pros-cons-grid">
-            <div class="guide-subcard">
-              <h4><i data-lucide="calendar-check" width="17" height="17" aria-hidden="true"></i> 選日與交通起手式</h4>
-              <ul class="clean-list">
-                <li><strong>反其道選「最低票價日」：</strong>原定週五去，出發前發現週日票價反而最低（代表官方預估人潮較少），果斷改期。</li>
-                <li><strong>提早 07:40 出發：</strong>搭地鐵至大阪站轉環狀線到西九条站，再換 JR 夢咲線至環球城站，08:50 搶先入園。</li>
-              </ul>
-            </div>
-            <div class="guide-subcard">
-              <h4><i data-lucide="zap" width="17" height="17" aria-hidden="true"></i> 園區內省時與用餐技巧</h4>
-              <ul class="clean-list">
-                <li><strong>單人通道（Single Rider）：</strong>親子若孩子已上國中、敢自己坐相鄰位置，單人通道常能把 50–60 分鐘縮成 10–20 分鐘。</li>
-                <li><strong>奇諾比奧咖啡店＋Klook 餐券：</strong>當日幸運免預約直接入座，結帳疊加購票贈送的 3,000 日圓折抵，三份造型餐只付 NT$ 1,314。</li>
-              </ul>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 4: BUDGET OVERVIEW & INTERACTIVE LEDGER -->
-    <section id="sec-budget" class="chapter-section reveal-item">
-      <div class="section-header-block">
-        <span class="mono-kicker">CHAPTER 04 · EXPENSE BREAKDOWN</span>
-        <h2 class="section-heading">四大類花費預算總覽：三人共 NT$ 102,333</h2>
-        <p class="prose-muted">所有日圓消費皆依當筆實際換算成新台幣結算。事前預訂（機票、住宿、網卡、大型票券）合計 NT$ 66,397 佔大宗，現地七天含交通餐飲採買僅花 NT$ 35,936。</p>
-      </div>
-
-      <div class="kpi-grid">
         <article class="washi-card is-moss">
-          <span class="cjk-label card-kicker">1. 機票・住宿・網卡・票券</span>
-          <p class="value">NT$ 66,397</p>
-          <div class="note">佔總預算 64.9%（含去回機票與 6 晚住宿）</div>
+          <span class="washi-label"><i data-lucide="ticket" style="width:14px;height:14px;" aria-hidden="true"></i>大阪周遊卡二日券</span>
+          <div class="washi-value">317% 回本</div>
+          <span class="washi-note">購卡 $940/人，兩天實際體驗 10 項設施原價達 $2,980（不含免費地鐵）</span>
+        </article>
+        <article class="washi-card">
+          <span class="washi-label"><i data-lucide="sparkles" style="width:14px;height:14px;" aria-hidden="true"></i>USJ 環球影城免快通</span>
+          <div class="washi-value">8 項設施</div>
+          <span class="washi-note">善用 App 與單人通道，加上重玩咚奇剛與贈送快通二刷禁忌之旅，實玩 10 次</span>
+        </article>
+        <article class="washi-card">
+          <span class="washi-label"><i data-lucide="building-2" style="width:14px;height:14px;" aria-hidden="true"></i>心齋橋連住六晚</span>
+          <div class="washi-value">NT$17,897</div>
+          <span class="washi-note">平均每晚約 $2,983；含手做飯糰味噌湯早餐、下午點心、晚間自助調酒</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Practical Family Travel Guides -->
+    <section id="sec-guides" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">三大親子自由行實戰攻略</h2>
+          <p class="section-note">住宿動線、周遊卡回本試算與環球影城免快通策略</p>
+        </div>
+      </div>
+
+      <div class="guide-stack">
+        <!-- Guide 1: Henn na Hotel & Transit -->
+        <article class="guide-panel">
+          <div class="guide-head">
+            <h3 class="guide-title">攻略 01｜Henn na Hotel 心齋橋住宿心得與「避開難波迷宮」交通法</h3>
+            <span class="guide-badge">6 晚總價 85,822 日圓（NT$17,897）</span>
+          </div>
+          <div class="guide-two-col">
+            <div style="display:grid; gap: var(--space-md);">
+              <ul class="check-list">
+                <li>
+                  <i data-lucide="map-pin" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>靜巷黃金位置：</strong>就在心齋橋商店街旁靜巷內、鄰近地鐵站。出門就是藥妝、大丸百貨與美食區，逛累隨時能回房放戰利品與休息。</div>
+                </li>
+                <li>
+                  <i data-lucide="coffee" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>三段式免費餐飲神支援：</strong>早餐提供現場手做三角飯糰（每人 2 顆）、小麵包與熱呼呼味噌湯（吃不完可帶出門當行軍乾糧）；下午有免費簡易餅乾飲料；晚上還能免費自助調酒，七天完全不用在超商買酒回房。</div>
+                </li>
+                <li>
+                  <i data-lucide="bath" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>空間與泡澡大浴缸：</strong>三人房雖是簡單一大床、走道不算寬敞，但仍可將兩個 26 吋行李箱完全攤平；最重要的是配有大人也能舒服泡澡的大浴缸，舒緩每天兩萬步的疲勞。</div>
+                </li>
+                <li>
+                  <i data-lucide="smartphone" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>通訊與 ICOCA 配置：</strong>行前準備飛買家 7 日吃到飽網卡買一送一（$864），爸媽與孩子各裝一張，分頭逛街也能保持聯繫；在關西機場湊齊三張外國人專屬 ICOCA，走跳無阻。</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Custom SVG Transit Diagram -->
+            <div class="diagram-box">
+              <div class="sub-box-title">
+                <i data-lucide="train-front" style="width:15px;height:15px;" aria-hidden="true"></i>
+                <span>關西機場 ↔ 心齋橋 順暢轉乘示意圖</span>
+              </div>
+              <svg viewBox="0 0 420 185" width="100%" role="img" aria-label="關西機場搭乘南海急行線經天下茶屋站轉乘大阪地鐵至心齋橋之路線示意圖">
+                <!-- Track lines -->
+                <line x1="36" y1="54" x2="384" y2="54" stroke="var(--secondary)" stroke-width="2.5" />
+                <line x1="210" y1="54" x2="210" y2="128" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3" />
+                <line x1="36" y1="128" x2="384" y2="128" stroke="var(--outline)" stroke-width="2" />
+
+                <!-- Station nodes top row -->
+                <circle cx="48" cy="54" r="7" fill="var(--background)" stroke="var(--secondary)" stroke-width="2.5" />
+                <text x="48" y="34" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">關西機場 KIX</text>
+
+                <circle cx="128" cy="54" r="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="128" y="34" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">堺站</text>
+                <text x="128" y="74" text-anchor="middle" font-size="9" fill="var(--tertiary)">假日搭普通車可在此換急行</text>
+
+                <circle cx="210" cy="54" r="8" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+                <text x="210" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">天下茶屋站（推薦轉乘）</text>
+
+                <circle cx="366" cy="54" r="5" fill="var(--surface-container-low)" stroke="var(--data-context)" stroke-width="2" />
+                <text x="366" y="34" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">難波站</text>
+                <text x="366" y="74" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)">多線交會易迷路</text>
+
+                <!-- Bottom row Metro -->
+                <circle cx="210" cy="128" r="7" fill="var(--background)" stroke="var(--outline)" stroke-width="2.5" />
+                <text x="210" y="150" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface)">單一出口直接進大阪地鐵</text>
+
+                <circle cx="366" cy="128" r="7" fill="var(--outline)" stroke="var(--background)" stroke-width="2" />
+                <text x="366" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">心齋橋站 / 飯店</text>
+
+                <rect x="64" y="102" width="118" height="22" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+                <text x="123" y="117" text-anchor="middle" font-size="10" fill="var(--secondary)">南海電鐵急行 約 40 分</text>
+              </svg>
+              <p class="diagram-caption">去程選「南海急行 → 天下茶屋」免走難波迷宮；回程若適逢日本國定假日班次少，先上普通車再於「堺站」轉乘急行，比搭普通車（70 分）省下近半小時。</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Guide 2: Osaka Amazing Pass ROI -->
+        <article class="guide-panel">
+          <div class="guide-head">
+            <h3 class="guide-title">攻略 02｜大阪周遊卡二日券（02/06–02/07）實戰玩法與回本試算</h3>
+            <span class="guide-badge">Klook 購卡 NT$940 / 人（三人 $2,820）</span>
+          </div>
+
+          <div class="guide-two-col">
+            <div style="display:grid; gap: var(--space-md);">
+              <p class="prose-lead">
+                兩天密集串連「通天閣園區 → 大阪城水陸 → 港灣摩天輪與帆船 → 咲洲夜景」，並搭配兩天大阪地鐵免費搭到飽。我們特別調整了順序，讓行程順暢又省去排隊買票時間：
+              </p>
+              <ul class="check-list">
+                <li>
+                  <i data-lucide="zap" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>通天閣早鳥三連玩：</strong>10 點左右進場幾乎免排隊，先衝最熱門的 Tower Slider 大型溜滑梯，再挑戰垂直跳 4 層樓的 Dive &amp; Walk（兩項皆附免費 QR Code 拍照錄影），最後在展望台配自帶飯糰休息。</div>
+                </li>
+                <li>
+                  <i data-lucide="ship" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>水陸兩棲看大阪城：</strong>Day 2 先搭御座船從護城河仰望天守閣，Day 3 再持卡直接繞過現場購票長龍進入天守閣內部參觀。</div>
+                </li>
+                <li>
+                  <i data-lucide="moon-star" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>港灣黃昏與免費夜景：</strong>聖瑪麗亞號先搶船艙海景座、天保山摩天輪選普通車廂隨到隨坐，傍晚壓軸去「咲洲宇宙塔展望台」—人少安靜、夜景卻璀璨到令人驚豔！</div>
+                </li>
+                <li>
+                  <i data-lucide="alert-circle" class="check-icon" style="width:17px;height:17px;" aria-hidden="true"></i>
+                  <div><strong>公休日提醒：</strong>大阪生活今昔館週二休館，若行程調整來不及塞進周遊卡日，改去自費也非常划算（15 歲以下免費，兩位大人只要 NT$254）。</div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Interactive ROI Simulator -->
+            <div class="roi-box">
+              <div class="sub-box-title">
+                <i data-lucide="calculator" style="width:15px;height:15px;" aria-hidden="true"></i>
+                <span>互動試算：點擊勾選設施，看看能幫每人省下多少門票錢</span>
+              </div>
+              <div class="roi-summary-bar" aria-live="polite">
+                <div>
+                  <div class="roi-stat-label">已選景點原價（每人）</div>
+                  <div class="roi-stat-val" id="roi-original-total">NT$2,980</div>
+                </div>
+                <div>
+                  <div class="roi-stat-label">對比購卡價 $940</div>
+                  <div class="roi-stat-val is-cinnabar" id="roi-net-savings">+NT$2,040</div>
+                </div>
+                <div>
+                  <div class="roi-stat-label">三人合計現省</div>
+                  <div class="roi-stat-val is-moss" id="roi-family-savings">NT$6,120</div>
+                </div>
+              </div>
+              <div class="roi-grid" id="roi-checklist">
+                <!-- Populated by JS with all 10 attractions -->
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+                <span class="diagram-caption" id="roi-status-text">已達回本門檻（不含兩日無限搭地鐵車資）</span>
+                <button type="button" class="nav-link" onclick="resetRoiAll()" style="padding:0 var(--space-sm);">全部重設勾選</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Guide 3: USJ No-Express Strategy -->
+        <article class="guide-panel">
+          <div class="guide-head">
+            <h3 class="guide-title">攻略 03｜大阪環球影城（USJ）週日不買快通實玩 8 項設施全紀錄</h3>
+            <span class="guide-badge">2026/02/08 週日｜一般門票 NT$5,737（三人）</span>
+          </div>
+          <p class="prose-lead">
+            出發前發現週日反而落在「票價最低日（官方預估人潮相對較少）」，毅然把行程從週五改到週日。我們 07:40 出發、08:50 入園，沒有買任何快速通關，靠著<strong>「入園首衝＋USJ App 即時看排隊＋單人通道＋雪天隨機應變」</strong>，一路玩到 19:45 閉園前，總計玩了 8 種設施（加上連玩兩次與二刷共體驗 10 次）！
+          </p>
+
+          <div class="usj-flow">
+            <div class="usj-step">
+              <div class="usj-step-top"><span class="usj-num">設施 01 · 08:50</span><span class="usj-tag">開園首衝 &lt;20分</span></div>
+              <div class="usj-name">哈利波特禁忌之旅</div>
+              <div class="usj-desc">一入園直衝魔法世界，排不到 20 分鐘就順利搭上。</div>
+            </div>
+            <div class="usj-step">
+              <div class="usj-step-top"><span class="usj-num">設施 02 · 09:30</span><span class="usj-tag">App 分流 &lt;10分</span></div>
+              <div class="usj-name">大白鯊</div>
+              <div class="usj-desc">看 App 發現飛天翼龍已要排 40 分鐘，果斷放棄改玩不到 10 分鐘的大白鯊，此時開始飄雪。</div>
+            </div>
+            <div class="usj-step">
+              <div class="usj-step-top"><span class="usj-num">設施 03 · 09:50</span><span class="usj-tag">雪天幾乎免排</span></div>
+              <div class="usj-name">侏儸紀公園乘船遊</div>
+              <div class="usj-desc">雪勢變大遊客減少，幾乎免排隊！穿防潑水外套完全不怕最後俯衝濺濕。</div>
+            </div>
+            <div class="usj-step">
+              <div class="usj-step-top"><span class="usj-num">設施 04 · 10:20</span><span class="usj-tag">免抽券＋單人通道</span></div>
+              <div class="usj-name">瑪利歐賽車—庫巴的挑戰書</div>
+              <div class="usj-desc">當天任天堂世界開放自由入場！一般通道 60 分鐘，改排單人通道約 20 分鐘就上車，接著免預約直入奇諾比奧咖啡店吃午餐（Klook 贈券折抵 3,000 日圓）。</div>
+            </div>
+            <div class="usj-step is-bonus">
+              <div class="usj-step-top"><span class="usj-num">設施 05 · 13:20</span><span class="usj-tag">幸運連玩 2 次</span></div>
+              <div class="usj-name">咚奇剛的瘋狂礦車</div>
+              <div class="usj-desc">遇雪暫停後正好看到試車便搶先排隊；坐上去時短暫臨停幾分鐘，下車竟獲工作人員邀請直接再坐一次，父子連玩兩趟超值！</div>
+            </div>
+            <div class="usj-step">
+              <div class="usj-step-top"><span class="usj-num">設施 06 · 15:00</span><span class="usj-tag">單人通道 ~10分</span></div>
+              <div class="usj-name">小小兵瘋狂乘車遊</div>
+              <div class="usj-desc">水世界因天氣取消，看 App 顯示一般排 50 分鐘，改走單人通道 10 分鐘搞定。</div>
+            </div>
+            <div class="usj-step is-bonus">
+              <div class="usj-step-top"><span class="usj-num">設施 07 · 16:00</span><span class="usj-tag">獲贈 2 張單項快通</span></div>
+              <div class="usj-name">鷹馬飛行 → 二刷禁忌之旅</div>
+              <div class="usj-desc">排約 30 分鐘上車，但阿丁因安全扣無法完全下壓被請下車，工作人員貼心致贈 2 張單項快通券！大一與大一媽立刻拿去二刷哈利波特禁忌之旅，阿丁剛好漫步拍夜間魔幻燈景。</div>
+            </div>
+            <div class="usj-step">
+              <div class="usj-step-top"><span class="usj-num">設施 08 · 19:15</span><span class="usj-tag">閉園前免排收尾</span></div>
+              <div class="usj-name">小小兵瘋狂任務—成為大壞蛋之路</div>
+              <div class="usj-desc">20:00 閉園前夕免排隊直接進場，全家拿起射擊器一路開槍開到手快抽筋，順便在任天堂商店免費換新一個不慎扯斷的庫巴吊飾。</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Seven-Day Itinerary & Journal (All 7 Days Visible by Default) -->
+    <section id="sec-itinerary" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">七日行程與手帳遊記回顧</h2>
+          <p class="section-note">2026/02/05（四）至 02/11（三）｜所有行程時間軸、隨筆記憶與當日花費完整展開</p>
+        </div>
+      </div>
+
+      <!-- Quick Day Jump Strip -->
+      <nav class="day-jump-strip" aria-label="快速跳轉至各天行程">
+        <a class="day-jump-btn" href="#day-1">Day 1 心齋橋初探</a>
+        <a class="day-jump-btn" href="#day-2">Day 2 通天閣＋燒肉</a>
+        <a class="day-jump-btn" href="#day-3">Day 3 大阪城＋天保山</a>
+        <a class="day-jump-btn" href="#day-4">Day 4 環球影城</a>
+        <a class="day-jump-btn" href="#day-5">Day 5 木津＋今昔館</a>
+        <a class="day-jump-btn" href="#day-6">Day 6 黑門＋大採買</a>
+        <a class="day-jump-btn" href="#day-7">Day 7 返台＋魯肉飯</a>
+      </nav>
+
+      <div class="days-list">
+        <!-- DAY 1 -->
+        <article id="day-1" class="day-card">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">2026 / 02 / 05（四）· DAY 01 · 台北 → 關西機場 → 心齋橋</div>
+              <h3 class="day-title">清晨特斯拉啟程、天下茶屋順轉地鐵與神乃咖啡的老友重逢</h3>
+            </div>
+            <div class="day-spend-badge">當日在地+接送支出<strong>NT$5,094</strong></div>
+          </div>
+          <div class="day-body-grid">
+            <div class="journal-prose">
+              <p>清晨五點不到，預約的 KKday 特斯拉接送司機大哥就準時在樓下等我們。前一天已辦好網路報到，進桃園機場第二航廈自助托運超從容，還巧遇正要飛泰國的同事一家，在熟門熟路的建議下順道排了免費自製紅包袋活動。</p>
+              <p>降落前幫自己備用機與大一手機換上買一送一的 7 日吃到飽 SIM 卡；抵達關西機場先替大一新辦一張 ICOCA，並儲值我們原有的兩張（含一張現已絕版的 Hello Kitty 版），湊齊三張卡。這次聽從朋友建議改搭南海電鐵急行線到「天下茶屋站」，單一出口直接進大阪地鐵，完全避開難波站迷宮！</p>
+              <p>下午兩點抵達連住六晚的 Henn na Hotel Osaka Shinsaibashi 先寄放行李，走進心齋橋商店街替家中長輩買好眼藥水後，進「鶴丸饂飩本舖」點了現做丼飯、烏龍麵與酥脆炸物，瞬間湧上「真的到日本了」的真實感。</p>
+              <p>下午四點半去大丸心齋橋 9 樓寶可夢中心，我跟大一差點失心瘋，在大一媽冷靜的目光下克制買了幾樣紀念品；接著走到隔壁 PARCO 6 樓逛吉卜力橡子共和國與動漫區時，竟與久居美國、好久沒在同學會碰面的高中朋友一家直接在大阪相會！在日語流利的友人帶領下，我們一起在神乃咖啡坐著聊是非、喝咖啡。</p>
+              <div class="journal-highlight">
+                <strong>阿丁手帳小筆記：</strong>晚上走去地下街「鶴橋風月」看店員在鐵板上拌炒大阪燒與跳舞的柴魚片，味道比台灣更勝一籌！飯後再配一隻「天然鯛燒」，回飯店經過 Lawson 買了冰結與洋芋片，才想起飯店晚上本來就有免費自助調酒，之後五晚也就再也不用自己買酒啦！
+              </div>
+            </div>
+            <div class="day-side-column">
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>當日行程時間軸</h4>
+                <ul class="timeline-ul">
+                  <li><span class="t-time">05:00–06:00</span><span>家裡 → 桃園機場二航廈（KKday 接送）</span></li>
+                  <li><span class="t-time">08:05–11:35</span><span>華航班機 桃園機場 → 關西機場</span></li>
+                  <li><span class="t-time">11:35–14:00</span><span>買／儲值 ICOCA，南海急行經天下茶屋到飯店</span></li>
+                  <li><span class="t-time">14:00–14:30</span><span>入住 Henn na Hotel 心齋橋、鶴丸烏龍麵午餐</span></li>
+                  <li><span class="t-time">14:30–19:00</span><span>心齋橋／道頓堀（大丸寶可夢中心、PARCO 橡子共和國）</span></li>
+                  <li><span class="t-time">19:00–20:00</span><span>與高中朋友一家在神乃咖啡聊天敘舊</span></li>
+                  <li><span class="t-time">20:30–21:30</span><span>鶴橋風月大阪燒晚餐、天然鯛燒、Lawson 宵夜</span></li>
+                </ul>
+              </div>
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="receipt" style="width:14px;height:14px;" aria-hidden="true"></i>Day 1 在地花費（台幣）</h4>
+                <ul class="mini-expense-list">
+                  <li><span>ICOCA 卡 × 1（含 500 押金）＋儲值 8,500 日圓</span><span class="mini-amt">$1,818</span></li>
+                  <li><span>藥妝店眼藥水</span><span class="mini-amt">$142</span></li>
+                  <li><span>鶴丸饂飩本舖午餐</span><span class="mini-amt">$471</span></li>
+                  <li><span>寶可夢中心心齋橋店</span><span class="mini-amt">$993</span></li>
+                  <li><span>神乃咖啡</span><span class="mini-amt">$551</span></li>
+                  <li><span>鶴橋風月大阪燒</span><span class="mini-amt">$958</span></li>
+                  <li><span>天然鯛燒</span><span class="mini-amt">$60</span></li>
+                  <li><span>Lawson 酒與洋芋片</span><span class="mini-amt">$101</span></li>
+                </ul>
+                <p class="diagram-caption" style="margin:0;">註：出發前已付 SIM 卡 $864、KKday $854、華航機票 $24,855 與六晚住宿 $17,897 歸類於行前固定與交通大項。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 2 -->
+        <article id="day-2" class="day-card">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">2026 / 02 / 06（五）· DAY 02 · 大阪周遊卡第 1 天</div>
+              <h3 class="day-title">通天閣尖叫三連發、達摩串炸微醺，與同事一家大啖國產牛燒肉</h3>
+            </div>
+            <div class="day-spend-badge">當日在地支出<strong>NT$4,346</strong></div>
+          </div>
+          <div class="day-body-grid">
+            <div class="journal-prose">
+              <p>一早先吃飯店免費的現做三角飯糰與熱味噌湯（每人有 2 顆飯糰＋2 個小麵包，我們還打包沒吃完的當行軍點心）。因出發前兩週臨時約好晚上與同事一家去吃心齋橋燒肉，加上大一比較想去通天閣，於是把今天改成「上午通天閣、下午大阪城」。</p>
+              <p>10 點到通天閣幾乎不用排隊，立刻連玩周遊卡包含的三項設施：大型溜滑梯 <strong>Tower Slider</strong> 速度超快，大一媽從頭叫到尾，我故意跟著喊得更大聲；接著挑戰高空扣繩漫步與垂直跳 4 層樓的 <strong>Dive &amp; Walk</strong>，對有點懼高症的我真是一場天人交戰！貼心的是兩項設施都免費附 QR Code 讓人下載專屬影片與照片。最後到展望台吃冰淇淋配自帶飯糰壓壓驚。</p>
+              <p>下樓看到當地人排隊的「たこ天（Takoten）」章魚燒先買一份嚐鮮（外微脆內糊糊超燙口），接著去名店「達摩串炸」吃綜合串炸配低消氣泡酒，三人只花 $756，CP 值很高！沿著昭和感十足的新世界商店街一路拍過去，15:50 搭上大阪城御座船沿護城河看天守閣，決定明天再進城細逛。</p>
+              <div class="journal-highlight">
+                <strong>阿丁手帳小筆記：</strong>重頭戲是 18:00 與同事一家在「國產牛燒肉放題あぶりや（Aburiya）道頓堀御堂筋店」大快朵頤！大一展現烤肉功力，加上同事提前訂位打 9 折，含單點酒水僅 $3,296。飯後散步搭上 20:40 的道頓堀水上觀光船（Wonder Cruise），導遊超會帶氣氛，船還特別停在固力果跑跑人看板前讓大家拍好拍滿！睡前大一又去 Lawson 買巧克力麵包條收尾。
+              </div>
+            </div>
+            <div class="day-side-column">
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>當日行程時間軸</h4>
+                <ul class="timeline-ul">
+                  <li><span class="t-time">08:30–09:20</span><span>飯店免費飯糰、麵包與味噌湯早餐</span></li>
+                  <li><span class="t-time">10:00–13:00</span><span>通天閣 Tower Slider → Dive &amp; Walk → 展望台</span></li>
+                  <li><span class="t-time">13:00–14:40</span><span>Takoten 章魚燒、達摩串炸午餐、新世界商店街</span></li>
+                  <li><span class="t-time">15:30–17:00</span><span>大阪城御座船遊覽、大阪城外圍散步</span></li>
+                  <li><span class="t-time">18:00–20:00</span><span>國產牛燒肉放題 Aburiya（與同事一家聚餐）</span></li>
+                  <li><span class="t-time">20:40–21:00</span><span>道頓堀水上觀光船 Wonder Cruise、固力果夜景</span></li>
+                </ul>
+              </div>
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="receipt" style="width:14px;height:14px;" aria-hidden="true"></i>Day 2 在地花費（台幣）</h4>
+                <ul class="mini-expense-list">
+                  <li><span>通天閣冰淇淋</span><span class="mini-amt">$107</span></li>
+                  <li><span>たこ天（Takoten）章魚燒</span><span class="mini-amt">$122</span></li>
+                  <li><span>達摩串炸通天閣店午餐</span><span class="mini-amt">$756</span></li>
+                  <li><span>國產牛燒肉放題（九折後含酒水）</span><span class="mini-amt">$3,296</span></li>
+                  <li><span>Lawson 大一宵夜</span><span class="mini-amt">$65</span></li>
+                </ul>
+                <p class="diagram-caption" style="margin:0;">註：本日使用大阪周遊卡體驗 5 項設施，每人原價 $1,809 一天即賺回二日券成本（$940）。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 3 -->
+        <article id="day-3" class="day-card">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">2026 / 02 / 07（六）· DAY 03 · 大阪周遊卡第 2 天</div>
+              <h3 class="day-title">大阪城與聖瑪麗亞號巡航、咲洲絕美夜景，以及心齋橋緊急買鞋記</h3>
+            </div>
+            <div class="day-spend-badge">當日在地支出<strong>NT$7,677</strong></div>
+          </div>
+          <div class="day-body-grid">
+            <div class="journal-prose">
+              <p>今天把飯店的現做飯糰與味噌湯帶到大阪城旁的歷史博物館前野餐！先逛精緻公仔雲集的「海洋堂模型博物館」，再進大阪城天守閣—用周遊卡直接繞過排隊買票人潮超愜意。我們搭電梯上頂樓往下逛，愛看大河劇的大一媽細細閱讀史料，青春期的大一則一路快步往下走，最後在紀念品店買了可愛的金平糖。</p>
+              <p>中午轉往天保山，在吉野家吃了份量足又比台灣平價道地的午餐（三人只要 $370）。等搭聖瑪麗亞號觀光帆船時，先買了海遊館限定冰淇淋，上船後搶先卡位船艙海景座位，點了炸雞塊與熱綠茶看海吹風。下船後逛天保山購物中心復古美食街、買 Mister Donut，再搭乘周遊卡包含的天保山大摩天輪（選普通車廂不用等；前一天玩過高空垂降後，怕高的我竟然不害怕了！），並在二樓大創掃零食與一個讓我心動的手作擬真拉麵吊飾。</p>
+              <div class="journal-highlight">
+                <strong>阿丁手帳小筆記：</strong>壓軸去「咲洲宇宙塔展望台」，從地鐵站走過去一路荒涼還以為走錯，直到搭手扶梯上頂樓看見繁星般的城市燈火—現場人極少、角落座位任選，是不虛此行的隱藏版夜景！回心齋橋後，因大一反映鞋底太硬腳痛，乾脆進 Skechers 專賣店買兩雙優惠防水走路鞋（$5,443），再以酥脆煎餃與炒飯的「餃子王將」（$843）完美收官。
+              </div>
+            </div>
+            <div class="day-side-column">
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>當日行程時間軸</h4>
+                <ul class="timeline-ul">
+                  <li><span class="t-time">10:30–11:00</span><span>歷史博物館前野餐早餐 → 海洋堂模型博物館</span></li>
+                  <li><span class="t-time">11:30–12:50</span><span>大阪城天守閣參觀</span></li>
+                  <li><span class="t-time">13:40–15:45</span><span>吉野家午餐 → 海遊館商場 → 聖瑪麗亞號帆船</span></li>
+                  <li><span class="t-time">15:45–17:50</span><span>天保山購物中心 → 天保山大摩天輪</span></li>
+                  <li><span class="t-time">18:20–19:10</span><span>咲洲宇宙塔展望台高空夜景</span></li>
+                  <li><span class="t-time">19:40–21:00</span><span>心齋橋 Skechers 買鞋 → 餃子王將晚餐</span></li>
+                </ul>
+              </div>
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="receipt" style="width:14px;height:14px;" aria-hidden="true"></i>Day 3 在地花費（台幣）</h4>
+                <ul class="mini-expense-list">
+                  <li><span>大阪城金平糖</span><span class="mini-amt">$118</span></li>
+                  <li><span>吉野家午餐</span><span class="mini-amt">$370</span></li>
+                  <li><span>海遊館冰淇淋</span><span class="mini-amt">$105</span></li>
+                  <li><span>聖瑪麗亞號炸雞塊與熱綠茶</span><span class="mini-amt">$152</span></li>
+                  <li><span>Mister Donut 甜甜圈</span><span class="mini-amt">$73</span></li>
+                  <li><span>大創餅乾糖果</span><span class="mini-amt">$197</span></li>
+                  <li><span>手作擬真拉麵吊飾</span><span class="mini-amt">$376</span></li>
+                  <li><span>Skechers 專賣店鞋子 × 2</span><span class="mini-amt">$5,443</span></li>
+                  <li><span>餃子王將晚餐</span><span class="mini-amt">$843</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 4 -->
+        <article id="day-4" class="day-card">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">2026 / 02 / 08（日）· DAY 04 · 整日大阪環球影城</div>
+              <h3 class="day-title">飄雪日免快通奇蹟！狂玩 8 項設施、連坐兩次礦車與意外的快通券</h3>
+            </div>
+            <div class="day-spend-badge">當日在地支出<strong>NT$3,009</strong></div>
+          </div>
+          <div class="day-body-grid">
+            <div class="journal-prose">
+              <p>為大一小六畢業許下的環球影城夢想，今天正式實現！早上 07:40 出發，在大阪站指標間小迷路時靠大一的銳利目光找到月台，08:50 順利入園。開園直接衝「哈利波特禁忌之旅」排不到 20 分鐘就玩到；接著看 App 捨棄已排 40 分鐘的飛天翼龍，改玩不到 10 分鐘的「大白鯊」，此時天空竟開始飄雪！趁雪勢變大遊客減少，再秒玩幾乎免排的「侏儸紀公園乘船遊」，好在防潑水外套撐住俯衝水花。</p>
+              <p>走進免抽券自由入場的「超級任天堂世界」，排單人通道約 20 分鐘玩「瑪利歐賽車—庫巴的挑戰書」（我拿下本組最高分！）。接著免預約直接進「奇諾比奧咖啡店」吃可愛造型餐點，折抵 Klook 送的 3,000 日圓餐券後才花 $1,314。大一還理智阻止我買貴森森的爆米花桶，省下一筆敗家費。</p>
+              <p>下午遇見因天氣暫停的「咚奇剛的瘋狂礦車」正好在試車，我們趕緊搶排，雖然斷續等了約一小時，上車還遇到短暫臨停幾分鐘，結果下車時工作人員竟問要不要再玩一次！大一媽怕太刺激放棄，我跟大一直接連玩兩趟超過癮！接著用單人通道 10 分鐘玩完「小小兵瘋狂乘車遊」。</p>
+              <div class="journal-highlight">
+                <strong>阿丁手帳小筆記：</strong>原想看的水世界因天氣取消，改排「鷹馬飛行」，結果上車後因我體型讓安全扣無法壓緊被請下車，工作人員除了致歉竟送上「2 張單項快通券」！大一與大一媽開心地拿去二刷哈利波特禁忌之旅，我則趁機拍遍夜晚絢爛迷幻的園區；會合後去任天堂商店把扯斷的庫巴鑰匙圈免費換新，閉園前再免排玩「小小兵瘋狂任務—成為大壞蛋之路」開槍到手軟。買支咒術迴戰吉拿棒，回程在 Lawson 買泡麵熟食（$438）滿足地結束神級一天！
+              </div>
+            </div>
+            <div class="day-side-column">
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>當日行程時間軸</h4>
+                <ul class="timeline-ul">
+                  <li><span class="t-time">07:40–08:50</span><span>飯店 → 西九条換 JR 夢咲線 → 排隊入園</span></li>
+                  <li><span class="t-time">08:50–10:00</span><span>哈利波特禁忌之旅 → 大白鯊 → 侏儸紀公園</span></li>
+                  <li><span class="t-time">10:00–13:20</span><span>瑪利歐賽車（單人通道）→ 奇諾比奧咖啡店午餐</span></li>
+                  <li><span class="t-time">13:20–14:50</span><span>咚奇剛的瘋狂礦車（幸運連玩 2 次）</span></li>
+                  <li><span class="t-time">14:50–18:00</span><span>小小兵瘋狂乘車遊 → 鷹馬飛行（獲贈 2 張快通）</span></li>
+                  <li><span class="t-time">18:00–19:45</span><span>二刷禁忌之旅 → 成為大壞蛋之路 → 離園</span></li>
+                </ul>
+              </div>
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="receipt" style="width:14px;height:14px;" aria-hidden="true"></i>Day 4 在地花費（台幣）</h4>
+                <ul class="mini-expense-list">
+                  <li><span>任天堂世界吊飾 × 3</span><span class="mini-amt">$954</span></li>
+                  <li><span>任天堂世界爆米花</span><span class="mini-amt">$131</span></li>
+                  <li><span>奇諾比奧咖啡店午餐（折 3,000 日圓後）</span><span class="mini-amt">$1,314</span></li>
+                  <li><span>咒術迴戰吉拿棒</span><span class="mini-amt">$172</span></li>
+                  <li><span>Lawson 泡麵與熟食晚餐</span><span class="mini-amt">$438</span></li>
+                </ul>
+                <p class="diagram-caption" style="margin:0;">註：Klook 環球影城門票（$5,737）歸類於行前大型票券支出。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 5 -->
+        <article id="day-5" class="day-card">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">2026 / 02 / 09（一）· DAY 05 · 木津市場 → 今昔館 → 梅田 → 鶴橋</div>
+              <h3 class="day-title">睡到自然醒的木津咖啡早午餐、江戶小迷宮、梅田任天堂與鶴橋夜聊</h3>
+            </div>
+            <div class="day-spend-badge">當日在地支出<strong>NT$4,728</strong></div>
+          </div>
+          <div class="day-body-grid">
+            <div class="journal-prose">
+              <p>昨天雪地走太冷，早上先去藥妝店買暖暖包跟護手霜（$132），順道替我跟大一媽的 ICOCA 儲值（$807）。睡到自然醒錯過飯店早餐，直接去「木津市場」找吃的。我們家對海鮮還好，於是選進當地人愛去的復古小店「Kaino 咖啡店」吃早午餐（$562），聽著鄰桌日語輕聲交談很有日劇感，大一媽還順手買了一盒三色草莓禮盒（$464）。</p>
+              <p>11:40 來到「大阪生活今昔館」，雖然改為自費，但這裡 15 歲以下免費，兩張成人票只要 $254！江戶時代的街景巷弄接來接去像小迷宮一樣很好拍。接著一路散步完號稱日本最長（2 公里多）的「天神橋筋商店街」並繞去「天滿宮」拜碼頭，沿途邊走邊吃 Le Croissant 可頌（$228）、鯛魚燒（$57）與兩個熱呼呼的可樂餅（$53）。</p>
+              <div class="journal-highlight">
+                <strong>阿丁手帳小筆記：</strong>走到一半大一喊累想回飯店，結果一問「要不要去大丸梅田 13 樓寶可夢中心大阪店？」，立刻原地復活！我們買了限定徽章（$485），還在旁邊 Nintendo 大阪店被我慫恿轉了 4 顆紅白機搖桿扭蛋（$484）與周邊（$841）。離開前外帶超有名的 551 肉包（$98）、串重可樂餅（$50）和 Lawson 熟食回飯店配免費調酒。晚上 20:30 再搭車到鶴橋站，去剛好也在大阪旅遊的大一朋友一家民宿開心聊天到深夜十一點！
+              </div>
+            </div>
+            <div class="day-side-column">
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>當日行程時間軸</h4>
+                <ul class="timeline-ul">
+                  <li><span class="t-time">09:50–11:10</span><span>藥妝買暖暖包 → 木津市場 Kaino 咖啡早午餐</span></li>
+                  <li><span class="t-time">11:40–13:30</span><span>大阪生活今昔館體驗江戶街景</span></li>
+                  <li><span class="t-time">13:30–15:30</span><span>天神橋筋商店街美食巡禮 ＋ 大阪天滿宮</span></li>
+                  <li><span class="t-time">16:10–18:00</span><span>大丸梅田 13F 寶可夢中心、Nintendo 大阪店</span></li>
+                  <li><span class="t-time">18:30–20:15</span><span>外帶 551 肉包與小吃回飯店晚餐休息</span></li>
+                  <li><span class="t-time">20:30–23:00</span><span>搭車至鶴橋站與大一朋友一家聚會聊天</span></li>
+                </ul>
+              </div>
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="receipt" style="width:14px;height:14px;" aria-hidden="true"></i>Day 5 在地花費（台幣）</h4>
+                <ul class="mini-expense-list">
+                  <li><span>藥妝店暖暖包與護手霜</span><span class="mini-amt">$132</span></li>
+                  <li><span>ICOCA 卡 × 2 儲值</span><span class="mini-amt">$807</span></li>
+                  <li><span>木津市場 Kaino 咖啡早午餐</span><span class="mini-amt">$562</span></li>
+                  <li><span>木津市場三色草莓禮盒</span><span class="mini-amt">$464</span></li>
+                  <li><span>大阪生活今昔館門票（成人 × 2）</span><span class="mini-amt">$254</span></li>
+                  <li><span>Le Croissant 天神橋筋店可頌</span><span class="mini-amt">$228</span></li>
+                  <li><span>天神橋筋鯛魚燒 / 可樂餅 × 2</span><span class="mini-amt">$110</span></li>
+                  <li><span>寶可夢中心大阪店</span><span class="mini-amt">$485</span></li>
+                  <li><span>Nintendo 大阪店扭蛋 × 4 ＋ 周邊</span><span class="mini-amt">$1,325</span></li>
+                  <li><span>551 肉包 × 2 ＋ 串重可樂餅 × 2 ＋ Lawson</span><span class="mini-amt">$361</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 6 -->
+        <article id="day-6" class="day-card">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">2026 / 02 / 10（二）· DAY 06 · 黑門市場 → 難波八阪神社 → 唐吉訶德 → 心齋橋</div>
+              <h3 class="day-title">黑門市場吃遍大阪廚房、獅子頭神社求平安，與一蘭拉麵分店小機智</h3>
+            </div>
+            <div class="day-spend-badge">當日在地支出<strong>NT$8,271</strong></div>
+          </div>
+          <div class="day-body-grid">
+            <div class="journal-prose">
+              <p>完整遊玩的最後一天！出門先把三張 ICOCA 卡全儲值好（$1,215，順便預留明天去機場車資），10:45 直奔「黑門市場」。先在高橋豆腐買超濃郁無糖豆漿（$61），比價後陸續在石橋食品買小菜關東煮（$253）、黑門三平買兩份小鰻魚飯（$306，一份當場吃、一份帶回飯店）、紀念品小店買布章（$156）。接著現點「黑門藏銀」超巨大現壓章魚仙貝（$183），跟師傅互動又邊走邊吃到差點吃不完；拐進文青小巷歇口氣後，再吃魚福現烤扇貝（$203）與道樂章魚燒（$142）。</p>
+              <p>散步 20 分鐘到有著巨大獅子頭舞台的「難波八阪神社」消化一下，大一抽到小吉扇籤並買了獅子頭吊飾（連同給台北兩位阿嬤保平安的紀念品共 $406）。隨後衝進「唐吉訶德道頓堀店」採購伴手禮（$1,885）。</p>
+              <div class="journal-highlight">
+                <strong>阿丁手帳小筆記：</strong>大一看到唐吉訶德對面的一蘭拉麵抽了號碼牌發現要等 50 號，而且我察覺招牌不太一樣—透過查詢才知那是「無豬骨湯頭特製分店」！於是我說服大一先去買念念不忘的 Le Croissant 心齋橋店可頌（$264），再走到回飯店路上的經典巷弄一蘭分店，果然只等 10 分鐘就吃到熱騰騰豚骨拉麵加叉燒（$845）！晚上大一在飯店偷懶休息，我跟大一媽最後衝刺藥妝店零食（$1,953），並在全家買熟食、竟然沖得出真蛤蠣的方便湯，外加兩雙木村拓哉推薦的襪子（$399）當晚餐！
+              </div>
+            </div>
+            <div class="day-side-column">
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>當日行程時間軸</h4>
+                <ul class="timeline-ul">
+                  <li><span class="t-time">10:30–13:15</span><span>儲值 ICOCA → 黑門市場小吃與海鮮早午餐</span></li>
+                  <li><span class="t-time">13:15–13:50</span><span>散步至難波八阪神社參拜、求籤與買吊飾</span></li>
+                  <li><span class="t-time">14:10–15:45</span><span>唐吉訶德道頓堀店採買伴手禮</span></li>
+                  <li><span class="t-time">15:45–16:45</span><span>Le Croissant 可頌 → 巷弄一蘭拉麵下午茶</span></li>
+                  <li><span class="t-time">16:55–18:30</span><span>回飯店休息與初步整理行李</span></li>
+                  <li><span class="t-time">18:30–20:15</span><span>心齋橋藥妝店最後補貨 → 全家便利商店晚餐</span></li>
+                </ul>
+              </div>
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="receipt" style="width:14px;height:14px;" aria-hidden="true"></i>Day 6 在地花費（台幣）</h4>
+                <ul class="mini-expense-list">
+                  <li><span>ICOCA 卡 × 3 儲值</span><span class="mini-amt">$1,215</span></li>
+                  <li><span>黑門市場高橋豆漿 / 石橋食品 / 三平鰻魚飯 × 2</span><span class="mini-amt">$620</span></li>
+                  <li><span>黑門市場紀念品 / 藏銀仙貝 / 魚福扇貝 / 章魚燒</span><span class="mini-amt">$684</span></li>
+                  <li><span>難波八阪神社紀念品 × 4</span><span class="mini-amt">$406</span></li>
+                  <li><span>唐吉訶德伴手禮</span><span class="mini-amt">$1,885</span></li>
+                  <li><span>Le Croissant 心齋橋店可頌</span><span class="mini-amt">$264</span></li>
+                  <li><span>心齋橋一蘭拉麵下午茶</span><span class="mini-amt">$845</span></li>
+                  <li><span>心齋橋藥妝店伴手禮</span><span class="mini-amt">$1,953</span></li>
+                  <li><span>全家晚餐 ＋ 襪子 × 2</span><span class="mini-amt">$399</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- DAY 7 -->
+        <article id="day-7" class="day-card">
+          <div class="day-header">
+            <div>
+              <div class="day-kicker">2026 / 02 / 11（三）· DAY 07 · 心齋橋 → 關西機場 → 台北木柵</div>
+              <h3 class="day-title">堺站臨機換乘急行線、返台直衝大稻埕魯肉飯的台灣味告白</h3>
+            </div>
+            <div class="day-spend-badge">當日在地與返家支出<strong>NT$1,957</strong></div>
+          </div>
+          <div class="day-body-grid">
+            <div class="journal-prose">
+              <p>七天旅程來到尾聲！早上 08:15 帶著飯店早餐出發往關西機場。原本預計 09:30 抵達，沒想到碰上日本國定假日，南海電鐵急行車次比平常少；先搭上普通車後，查詢發現普通車要 70 分鐘、急行只要 40 分鐘，立刻果斷在急行有停靠的「堺站」下車換乘，約 10:10 順利到機場！</p>
+              <p>先辦過網路報到讓托運行李快很多，進免稅店時快 11 點，趕緊排隊幫朋友代買免稅菸（$831），有驚無險在 11:30 虎航起飛前抵達登機口。班機雖晚約 30 分鐘起飛，仍在下午兩點降落桃園機場。</p>
+              <div class="journal-highlight">
+                <strong>阿丁手帳小筆記：</strong>在日本吃遍了拉麵、串炸與大阪燒，一回到台灣卻瞬間好想念台灣味！我們從桃園機場搭機捷直奔台北車站（$480），三人一致決定捨棄美食街，走去附近的「大稻埕魯肉飯」—油亮焢肉與腿庫、香濃滷肉汁、軟爛滷白菜配清爽蘿蔔排骨湯，滿滿一桌台式午茶只要 $535，全家一致同意「台灣美食還是最棒的」！接著從北門站搭捷運到七張站（$90）轉公車（$21），傍晚五點平安回到木柵溫暖的家，準備迎接過年前大掃除！
+              </div>
+            </div>
+            <div class="day-side-column">
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="clock" style="width:14px;height:14px;" aria-hidden="true"></i>當日行程時間軸</h4>
+                <ul class="timeline-ul">
+                  <li><span class="t-time">08:15–10:10</span><span>飯店出發 → 南海普通車於堺站換急行 → 關西機場</span></li>
+                  <li><span class="t-time">10:10–11:30</span><span>托運行李、免稅店代購 → 搭乘虎航班機返台</span></li>
+                  <li><span class="t-time">14:00–15:00</span><span>抵達桃園機場 → 搭乘機場捷運至台北車站</span></li>
+                  <li><span class="t-time">15:15–15:50</span><span>大稻埕魯肉飯台式午茶餐</span></li>
+                  <li><span class="t-time">15:50–17:00</span><span>北門站 → 七張捷運站轉公車 → 木柵家</span></li>
+                </ul>
+              </div>
+              <div class="schedule-box">
+                <h4 class="sub-box-title"><i data-lucide="receipt" style="width:14px;height:14px;" aria-hidden="true"></i>Day 7 在地與返家花費（台幣）</h4>
+                <ul class="mini-expense-list">
+                  <li><span>關西機場免稅商店（友人託買菸品）</span><span class="mini-amt">$831</span></li>
+                  <li><span>桃園機場捷運至台北車站</span><span class="mini-amt">$480</span></li>
+                  <li><span>大稻埕魯肉飯（全家五人份滿足感）</span><span class="mini-amt">$535</span></li>
+                  <li><span>北門站捷運至七張站</span><span class="mini-amt">$90</span></li>
+                  <li><span>七張站搭公車回家</span><span class="mini-amt">$21</span></li>
+                </ul>
+                <p class="diagram-caption" style="margin:0;">註：回程虎航機票（三人含加掛兩件 15kg 行李與稅費共 $14,224）歸類於行前大型票券支出。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Budget & Expense Breakdown -->
+    <section id="sec-budget" class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">四大類花費預算總覽（三人總計 NT$102,333）</h2>
+          <p class="section-note">全趟 7 天 6 夜實支實付換算台幣精算｜平均每人 NT$34,111</p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="washi-card is-moss">
+          <span class="washi-label">01 · 機票、住宿、網卡與票券（64.9%）</span>
+          <div class="washi-value">NT$66,397</div>
+          <span class="washi-note">華航去程 $24,855、虎航回程 $14,224、Henn na Hotel 6 晚 $17,897、USJ 門票 $5,737、周遊卡 $2,820、SIM 卡 $864</span>
         </article>
         <article class="washi-card is-cinnabar">
-          <span class="cjk-label card-kicker">2. 購物與伴手禮・小額門票</span>
-          <p class="value">NT$ 15,996</p>
-          <div class="note">佔總預算 15.6%（鞋類、藥妝、寶可夢與任天堂）</div>
+          <span class="washi-label">02 · 購物、鞋履與伴手禮（15.6%）</span>
+          <div class="washi-value">NT$15,996</div>
+          <span class="washi-note">Skechers 兩雙鞋 $5,443、藥妝伴手禮 $1,953、唐吉訶德 $1,885、寶可夢與任天堂 $2,803、今昔館門票 $254 等</span>
         </article>
         <article class="washi-card">
-          <span class="cjk-label card-kicker">3. 餐飲・點心・宵夜</span>
-          <p class="value">NT$ 14,655</p>
-          <div class="note">佔總預算 14.3%（三人七日平均每餐約 $698）</div>
+          <span class="washi-label">03 · 七日餐飲美食（14.3%）</span>
+          <div class="washi-value">NT$14,655</div>
+          <span class="washi-note">含飯店免費早餐外，橫跨國產牛燒肉 $3,296、奇諾比奧 $1,314、大阪燒 $958、一蘭 $845、餃子王將 $843 等</span>
         </article>
         <article class="washi-card">
-          <span class="cjk-label card-kicker">4. 交通費用（機捷／ICOCA／公車）</span>
-          <p class="value">NT$ 5,285</p>
-          <div class="note">佔總預算 5.2%（含桃園機場接送與儲值）</div>
+          <span class="washi-label">04 · 交通接送與 ICOCA（5.2%）</span>
+          <div class="washi-value">NT$5,285</div>
+          <span class="washi-note">KKday 桃機接送 $854、三張 ICOCA 購卡與儲值 $3,840、回程機場捷運＋北捷＋公車 $591</span>
         </article>
       </div>
 
-      <!-- Chart Panel -->
-      <div class="chart-panel">
-        <div class="chart-header">
+      <!-- Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
           <div>
-            <span class="mono-kicker">EXPENSE VISUALIZATION</span>
-            <h3 class="guide-title" id="chart-title" style="margin-top: 0.2rem;">四大類總支出結構（新台幣）</h3>
+            <h3 class="guide-title">四大類支出佔比結構</h3>
+            <p class="section-note">固定機酒票券佔約 65%，在地吃買行合計僅佔 35%</p>
           </div>
-          <div class="filter-group" role="group" aria-label="切換花費圖表視角">
-            <button type="button" class="btn btn-subtle is-active" id="btn-chart-cat" onclick="switchChartMode('category')">四大類占比</button>
-            <button type="button" class="btn btn-subtle" id="btn-chart-daily" onclick="switchChartMode('daily')">七日現地每日花費</button>
+          <div class="chart-wrap">
+            <canvas id="categoryChart" aria-label="四大類花費金額比較橫條圖"></canvas>
           </div>
         </div>
-        <div class="chart-container">
-          <canvas id="budgetChart"></canvas>
+        <div class="chart-card">
+          <div>
+            <h3 class="guide-title">每日在地花費走勢（NT$35,082）</h3>
+            <p class="section-note">Day 3 買鞋與 Day 6 採購伴手禮為兩大消費高峰；不含機酒網卡票券與 KKday 接送</p>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="dailyChart" aria-label="七日每日在地花費長條圖"></canvas>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive Expense Ledger -->
-      <div class="ledger-panel">
-        <div style="margin-bottom: var(--space-md);">
-          <span class="mono-kicker">COMPLETE EXPENSE LEDGER</span>
-          <h3 class="guide-title" style="margin-top: 0.2rem;">七日完整支出明細檢索表</h3>
+      <!-- Searchable & Filterable Ledger -->
+      <div id="sec-ledger" style="display:grid; gap: var(--space-md); padding-top: var(--space-md);">
+        <div>
+          <h3 class="guide-title">全趟 67 筆花費明細檢索表</h3>
+          <p class="section-note">預設顯示全部明細，可依類別、天數或關鍵字即時篩選對帳</p>
         </div>
 
         <div class="ledger-controls">
-          <div class="field-group">
-            <label class="field-label" for="ledger-search">關鍵字搜尋（店名、品項或備註）</label>
-            <input type="search" id="ledger-search" class="field-input" placeholder="例如：寶可夢、拉麵、ICOCA、可頌…" oninput="renderLedger()">
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="ledger-cat">支出大類篩選</label>
-            <select id="ledger-cat" class="field-select" onchange="renderLedger()">
-              <option value="all">全部四大類</option>
-              <option value="機酒票券">1. 機票、住宿、網卡與票券</option>
-              <option value="交通">2. 交通費用</option>
-              <option value="餐飲">3. 餐飲費用</option>
-              <option value="購物其他">4. 購物與其他</option>
+          <div class="control-group">
+            <label class="control-label" for="filter-cat">支出類別</label>
+            <select id="filter-cat" class="control-select" onchange="applyLedgerFilters()">
+              <option value="all">全部四大類別</option>
+              <option value="機票住宿票券">01 · 機票、住宿、網卡與票券</option>
+              <option value="交通費用">02 · 交通費用</option>
+              <option value="餐飲費用">03 · 餐飲費用</option>
+              <option value="購物與其他">04 · 購物與其他</option>
             </select>
           </div>
-          <div class="field-group">
-            <label class="field-label" for="ledger-day">天數篩選</label>
-            <select id="ledger-day" class="field-select" onchange="renderLedger()">
-              <option value="all">全部時段（行前＋七日）</option>
-              <option value="行前">行前預訂（機酒網卡票券）</option>
-              <option value="Day 1">Day 1 · 02/05(四)</option>
-              <option value="Day 2">Day 2 · 02/06(五)</option>
-              <option value="Day 3">Day 3 · 02/07(六)</option>
-              <option value="Day 4">Day 4 · 02/08(日)</option>
-              <option value="Day 5">Day 5 · 02/09(一)</option>
-              <option value="Day 6">Day 6 · 02/10(二)</option>
-              <option value="Day 7">Day 7 · 02/11(三)</option>
+          <div class="control-group">
+            <label class="control-label" for="filter-day">旅遊天數</label>
+            <select id="filter-day" class="control-select" onchange="applyLedgerFilters()">
+              <option value="all">全部天數（含行前預訂）</option>
+              <option value="行前預訂">行前預訂與機酒票券</option>
+              <option value="Day 1">Day 1（02/05 四）</option>
+              <option value="Day 2">Day 2（02/06 五）</option>
+              <option value="Day 3">Day 3（02/07 六）</option>
+              <option value="Day 4">Day 4（02/08 日）</option>
+              <option value="Day 5">Day 5（02/09 一）</option>
+              <option value="Day 6">Day 6（02/10 二）</option>
+              <option value="Day 7">Day 7（02/11 三）</option>
             </select>
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="filter-kw">關鍵字搜尋</label>
+            <input id="filter-kw" type="search" class="control-input" placeholder="例如：Lawson、可頌、寶可夢" oninput="applyLedgerFilters()">
+          </div>
+          <div class="control-group">
+            <button type="button" class="btn-reset" onclick="resetLedgerFilters()">
+              <i data-lucide="rotate-ccw" style="width:15px;height:15px;" aria-hidden="true"></i>
+              <span>重設篩選</span>
+            </button>
           </div>
         </div>
 
-        <div class="ledger-summary-bar">
-          <span id="ledger-count-label">顯示 48 筆項目</span>
-          <strong>篩選小計：<span class="num-tabular" id="ledger-subtotal">NT$ 102,333</span></strong>
+        <div class="ledger-summary-row" aria-live="polite">
+          <span id="ledger-count-label">目前顯示全部 67 筆項目</span>
+          <span>篩選合計：<strong class="ledger-total-figure" id="ledger-total-val">NT$102,333</strong></span>
         </div>
 
         <div class="table-scroll">
-          <table class="kiln-table">
+          <table class="ledger-table">
             <thead>
               <tr>
-                <th>時段</th>
-                <th>分類</th>
+                <th>天數</th>
+                <th>類別</th>
                 <th>項目說明</th>
-                <th class="num">金額（NT$）</th>
+                <th style="text-align:right;">金額（NT$）</th>
               </tr>
             </thead>
-            <tbody id="ledger-tbody"></tbody>
+            <tbody id="ledger-tbody">
+              <!-- Populated immediately by JS -->
+            </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- FOOTER COLOPHON -->
-    <footer class="colophon-footer">
-      <div class="washi-card">
-        <span class="mono-kicker">AFTERWORD · 阿丁的旅行後記</span>
-        <p class="prose" style="margin-top: 0.45rem;">
-          這次的大阪七日行，從環球影城替大一圓夢、大阪周遊卡划算的路線串聯，到每天吃飽喝足的日式拉麵、串炸、燒肉與在地市場小吃，最後降落台灣直奔大稻埕魯肉飯收尾，全家人都非常開心。接著回家，就要面對整理行李箱戰利品與農曆年前大掃除的現實啦！
-        </p>
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div>
+        <strong>2026 農曆年前大阪七日遊</strong>｜作者：阿丁<br>
+        內容整理自「大阪七天行行程表」、「大阪七日行支出記錄」、「大阪七日行各日遊記」與「大阪七日行總花費詳解清單」。
       </div>
-      <p class="prose-muted" style="font-size: 0.85rem;">
-        資料整理：阿丁（2026 年 2 月 5 日至 2 月 11 日大阪七日親子自由行紀錄）。為保護隱私，文中已隱藏所有航班訂位代號，並將同行聚餐親友與託買友人統稱「朋友／同事一家」。
-      </p>
+      <div>
+        隱私保護說明：本公開版手帳已隱藏所有機票訂位代號（PNR）等個人隱私資料，同行親友與同事皆以「朋友／同事一家」稱呼。
+      </div>
     </footer>
   </main>
 
   <script>
-    /* ============================
-       1. DATA SOURCES (SANITIZED)
-       ============================ */
-    const ZONE_DATA = {
-      central: {
-        kicker: `BASE CAMP · DAY 01 / 02 / 05 / 06`,
-        title: `心齋橋・道頓堀・黑門市場大本營`,
-        desc: `六晚下榻於心齋橋商店街旁的靜巷，步行即可銜接大丸百貨寶可夢中心、PARCO 橡子共和國、道頓堀水上觀光船與唐吉訶德，吃宵夜或回飯店放戰利品都非常從容。`,
-        bullets: [
-          `<strong>交通心法：</strong>往返關西機場可搭南海電鐵急行至「天下茶屋站」，單一出口直接轉乘大阪地鐵，避開難波站迷宮。`,
-          `<strong>重點亮點：</strong>鶴丸饂飩本舖、鶴橋風月大阪燒、黑門市場小吃巡禮、難波八阪神社、一蘭拉麵、梅田 Nintendo 大阪店。`,
-          `<strong>親子提示：</strong>逛累隨時可帶戰利品回飯店休整，晚上直接享用飯店免費調酒配超商熟食。`
-        ]
-      },
-      south: {
-        kicker: `RETRO & MARKETS · DAY 02 / 05`,
-        title: `新世界・通天閣・木津市場`,
-        desc: `Day 2 一早衝進充滿昭和浮誇招牌的新世界商店街，把通天閣三大體驗一次玩滿；Day 5 睡到自然醒後，則散步到木津市場的在地咖啡小店吃早午餐、買三色草莓禮盒。`,
-        bullets: [
-          `<strong>必玩體驗：</strong>通天閣 Tower Slider 溜滑梯、高空安全繩 Dive & Walk、一般展望台（周遊卡全包）。`,
-          `<strong>在地食味：</strong>Takoten 章魚燒、達摩串炸通天閣店（每人低消一杯飲料點氣泡酒剛剛好）、木津市場 Kaino 咖啡早午餐。`,
-          `<strong>親子提示：</strong>通天閣兩項刺激設施皆提供 QR Code 免費下載照片與影片，建議早點到幾乎免排隊。`
-        ]
-      },
-      castle: {
-        kicker: `HISTORY & ARCADE · DAY 02 / 03 / 05`,
-        title: `大阪城・大阪生活今昔館・天神橋筋`,
-        desc: `橫跨周遊卡兩日與慢活日的核心文化區。先搭御座船從護城河仰望天守閣，隔天進城細看大河劇歷史文物；Day 5 更挑戰走完 2 公里多日本最長的天神橋筋商店街。`,
-        bullets: [
-          `<strong>周遊卡優勢：</strong>憑卡直接繞過大阪城天守閣長長的現場購票隊伍，另可順遊旁邊的海洋堂模型博物館。`,
-          `<strong>親子省錢點：</strong>大阪生活今昔館 15 歲以下免費入場，兩位大人門票只要 NT$ 254 就能體驗江戶時代街道。`,
-          `<strong>嘴饞補給：</strong>天神橋筋沿線的 Le Croissant 可頌、鯛魚燒、可樂餅與繞進大阪天滿宮參拜，邊走邊吃最不無聊。`
-        ]
-      },
-      bay: {
-        kicker: `HARBOR & NIGHT VIEW · DAY 03`,
-        title: `天保山海灣區・聖瑪麗亞號・咲洲宇宙塔`,
-        desc: `周遊卡第二天的午後舞台！從仿哥倫布古船造型的聖瑪麗亞號出發吹海風，接續逛復古美食街、搭天保山大摩天輪，最後到遊客稀少卻視野震撼的咲洲宇宙塔看百萬夜景。`,
-        bullets: [
-          `<strong>搶位攻略：</strong>登上聖瑪麗亞號先繞甲板一圈拍照，再進船艙餐飲區佔海景座位點炸雞塊配熱綠茶。`,
-          `<strong>摩天輪技巧：</strong>透明車廂要等 20 分鐘，改坐普通車廂隨到隨搭，同樣盡覽大阪港。`,
-          `<strong>私房夜景：</strong>往咲洲宇宙塔地鐵沿途看似荒涼，但展望台人少座位多，能靜靜欣賞整片城市燈火。`
-        ]
-      },
-      usj: {
-        kicker: `DREAM DAY · DAY 04`,
-        title: `日本環球影城 USJ（飄雪奇蹟日）`,
-        desc: `挑中票價最低的週日進場，早上 08:50 搶先入園。碰上意外飄雪讓排隊時間大幅縮短，不僅免抽券直入超級任天堂世界，還靠單人通道與突發補償快通券玩滿 8 項設施！`,
-        bullets: [
-          `<strong>轉乘路線：</strong>地鐵至大阪站轉 JR 環狀線到西九条站，再換 JR 夢咲線至「環球城站」。`,
-          `<strong>單人通道神助攻：</strong>瑪利歐賽車（60分→20分）、小小兵乘車遊（50分→10分）。`,
-          `<strong>意外插曲：</strong>鷹馬飛行因安全扣未下壓獲贈 2 張單項快通券，讓大一與大一媽開心二刷哈利波特禁忌之旅！`
-        ]
-      }
-    };
-
-    const DAYS_DATA = [
-      {
-        day: 1,
-        filterType: `market`,
-        date: `02/05（四）`,
-        title: `啟程大阪：心齋橋初探、寶可夢中心與神乃咖啡敘舊`,
-        tags: [`台北 ✈ 關西`, `心齋橋・道頓堀`],
-        onTripSpend: 5094,
-        preTripNote: `另含行前網卡 $864、去程機票 $24,855、住宿 6 晚 $17,897`,
-        schedule: [
-          { time: `05:00–06:00`, text: `台北家中 → 桃園機場第二航廈（KKday 接送）` },
-          { time: `06:00–11:35`, text: `華航早班機 TPE → KIX（行前網路報到＋機場紅包活動）` },
-          { time: `11:35–14:30`, text: `購置／儲值 3 張 ICOCA → 天下茶屋轉乘入住 Henn na Hotel` },
-          { time: `14:30–19:00`, text: `鶴丸饂飩本舖午餐 → 大丸心齋橋 9F 寶可夢中心 → PARCO 6F 動漫專區` },
-          { time: `19:00–20:00`, text: `與久居美國的朋友一家在神乃咖啡聊天敘舊` },
-          { time: `20:30–21:30`, text: `鶴橋風月大阪燒晚餐 → 天然鯛燒甜點 → Lawson 買宵夜` }
-        ],
-        quotes: [
-          `清晨不到五點準時搭上預約接送，在桃園機場巧遇準備赴泰的同事一家，還一起去排了自製紅包袋活動。進關西機場後用朋友教的「南海急行轉天下茶屋站」走法，完全不用在難波迷宮繞路。`,
-          `午餐在鶴丸饂飩吃熱騰騰的烏龍麵與丼飯時，全家才真的有「啊，到日本了！」的實感。晚上在地下街吃鶴橋風月大阪燒，看著柴魚片在鐵板上跳舞，隔天起就要展開周遊卡大作戰！`
-        ],
-        tip: `第一天在 Lawson 買了酒與洋芋片，回房才想起飯店晚上就有免費自製調酒，之後幾天酒錢直接歸零。`,
-        expenses: [
-          { cat: `交通`, item: `KKday 桃園機場接送（05:00）`, cost: 854 },
-          { cat: `交通`, item: `ICOCA 卡×1（500日圓）＋儲值 8,500 日圓`, cost: 1818 },
-          { cat: `購物其他`, item: `藥妝店買家人託買眼藥水`, cost: 142 },
-          { cat: `餐飲`, item: `鶴丸饂飩本舖午餐（烏龍麵、丼飯、炸物）`, cost: 471 },
-          { cat: `購物其他`, item: `寶可夢中心心齋橋店紀念品`, cost: 993 },
-          { cat: `餐飲`, item: `神乃咖啡（與朋友一家聚會）`, cost: 551 },
-          { cat: `餐飲`, item: `鶴橋風月大阪燒晚餐`, cost: 958 },
-          { cat: `餐飲`, item: `天然鯛燒飯後甜點`, cost: 60 },
-          { cat: `餐飲`, item: `Lawson 冰結與洋芋片宵夜`, cost: 101 }
-        ]
-      },
-      {
-        day: 2,
-        filterType: `pass`,
-        date: `02/06（五）`,
-        title: `大阪周遊卡首日：通天閣刺激三體驗、御座船與國產牛燒肉`,
-        tags: [`周遊卡 Day 1`, `新世界・大阪城・道頓堀`],
-        highlightClass: `is-highlight-pass`,
-        onTripSpend: 4346,
-        preTripNote: `啟用大阪周遊卡二日券（$940／人，本日原票價總值 $1,809）`,
-        schedule: [
-          { time: `08:30–09:20`, text: `享用飯店現做三角飯糰與味噌湯（並打包部分當備糧）` },
-          { time: `10:00–13:00`, text: `通天閣 Tower Slider → Dive & Walk 高空垂降 → 一般展望台` },
-          { time: `13:00–14:40`, text: `Takoten 章魚燒 → 達摩串炸午餐 → 新世界商店街拍照` },
-          { time: `15:30–17:00`, text: `大阪城御座船（護城河仰望天守閣）→ 城郭外圍散步` },
-          { time: `18:00–20:00`, text: `與同事一家於國產牛燒肉放題 あぶりや 道頓堀御堂筋店聚餐` },
-          { time: `20:40–21:00`, text: `道頓堀水上觀光船 Wonder Cruise（固力果跑跑人前合影）` }
-        ],
-        quotes: [
-          `原訂上午去大阪城，為了配合晚上與同事一家在心齋橋吃燒肉，順著大一的心願先衝通天閣。Tower Slider 溜滑梯大一媽從頭叫到尾，我故意從頭喊到尾；接著穿安全裝在 Dive & Walk 垂降四層樓高時，懼高的我真的經過一場天人交戰！`,
-          `晚上與提早預約打九折的同事一家共享國產牛燒肉吃到飽，大一還大展烤功；飽餐後去搭道頓堀觀光船，熱情導遊帶領整船遊客向岸上揮手、並在跑跑人看板前停船拍照，一天就把二日券賺回本。`
-        ],
-        tip: `達摩串炸有每人低消一杯飲料的規定，點杯氣泡酒搭配熱騰騰的酥脆串炸與醬汁剛剛好。`,
-        expenses: [
-          { cat: `餐飲`, item: `通天閣販賣部冰淇淋`, cost: 107 },
-          { cat: `餐飲`, item: `たこ天（Takoten）章魚燒`, cost: 122 },
-          { cat: `餐飲`, item: `串かつだるま 達摩串炸通天閣店午餐`, cost: 756 },
-          { cat: `餐飲`, item: `國產牛燒肉放題 あぶりや（含單點飲品與 9 折優惠）`, cost: 3296 },
-          { cat: `餐飲`, item: `Lawson 大一宵夜（巧克力麵包條）`, cost: 65 }
-        ]
-      },
-      {
-        day: 3,
-        filterType: `pass`,
-        date: `02/07（六）`,
-        title: `大阪周遊卡次日：天守閣、聖瑪麗亞號帆船與咲洲百萬夜景`,
-        tags: [`周遊卡 Day 2`, `大阪城・天保山海灣`],
-        highlightClass: `is-highlight-pass`,
-        onTripSpend: 7677,
-        preTripNote: `本日周遊卡涵蓋 5 項設施，原票價總值 $1,171／人`,
-        schedule: [
-          { time: `10:30–12:50`, text: `歷史博物館前野餐飯店飯糰 → 海洋堂模型博物館 → 大阪城天守閣` },
-          { time: `13:40–15:45`, text: `吉野家午餐 → 海遊館買限定冰淇淋 → 聖瑪麗亞號觀光帆船` },
-          { time: `15:45–17:50`, text: `天保山購物中心（復古美食街、Mister Donut）→ 天保山大摩天輪` },
-          { time: `17:50–19:10`, text: `咲洲宇宙塔展望台欣賞大阪港璀璨夜景` },
-          { time: `19:40–21:00`, text: `心齋橋 Skechers 專賣店買鞋 2 雙 → 餃子王將晚餐` }
-        ],
-        quotes: [
-          `進大阪城天守閣時現場排隊買票人潮滿滿，拿周遊卡直接優雅繞過隊伍入場。喜歡大河劇的大一媽逐層細讀展品，青春期的大一覺得有點無聊便先下樓等我們；搭完聖瑪麗亞號與天保山摩天輪（昨天剛跳過通天閣，今天完全不懼高了！），傍晚抵達人少景美的咲洲宇宙塔，看著繁星般的城市燈火真的覺得不虛此行。`,
-          `因為大一喊鞋底太硬走得腳痛，回心齋橋進 Skechers 挑了兩雙合腳好走的鞋，居然比台灣便宜不少；飢餓是最好的調味料，晚上餃子王將的煎餃與炒飯讓三人讚不絕口。`
-        ],
-        tip: `天保山摩天輪透明車廂要等 20 分鐘，改搭一般車廂可以隨到隨坐，視野同樣壯闊。`,
-        expenses: [
-          { cat: `餐飲`, item: `大阪城紀念品店金平糖`, cost: 118 },
-          { cat: `餐飲`, item: `吉野家午餐（三人飽餐）`, cost: 370 },
-          { cat: `餐飲`, item: `海遊館限定冰淇淋`, cost: 105 },
-          { cat: `餐飲`, item: `聖瑪麗亞號船艙餐點（炸雞塊＋熱綠茶）`, cost: 152 },
-          { cat: `餐飲`, item: `Mister Donut 甜甜圈`, cost: 73 },
-          { cat: `購物其他`, item: `大創餅乾糖果零食`, cost: 197 },
-          { cat: `購物其他`, item: `手作擬真拉麵吊飾`, cost: 376 },
-          { cat: `購物其他`, item: `Skechers 專賣店鞋子×2 雙`, cost: 5443 },
-          { cat: `餐飲`, item: `餃子王將晚餐`, cost: 843 }
-        ]
-      },
-      {
-        day: 4,
-        filterType: `usj`,
-        date: `02/08（日）`,
-        title: `環球影城飄雪奇蹟：無快通達陣 8 項設施與二刷哈利波特`,
-        tags: [`USJ 圓夢日`, `無快通戰術`],
-        highlightClass: `is-highlight-usj`,
-        onTripSpend: 3009,
-        preTripNote: `另含行前 Klook 環球影城門票 3 人 $5,737`,
-        schedule: [
-          { time: `07:40–08:50`, text: `飯店出發 → 大阪站轉西九条換 JR 夢咲線 → 08:50 順利入園` },
-          { time: `08:50–10:00`, text: `哈利波特禁忌之旅（＜20分）→ 大白鯊（飄雪中）→ 侏儸紀乘船遊` },
-          { time: `10:00–13:20`, text: `自由入場任天堂世界 → 瑪利歐賽車（單人通道）→ 奇諾比奧咖啡店午餐` },
-          { time: `13:20–14:50`, text: `咚奇剛的瘋狂礦車（遇暫停重啟，工作人員補償連玩 2 次）` },
-          { time: `14:50–18:00`, text: `小小兵瘋狂乘車遊（單人通道）→ 鷹馬飛行（獲贈 2 張單項快通）` },
-          { time: `18:00–19:45`, text: `母子二刷哈利波特 → 夜間園景拍照 → 小小兵大壞蛋之路 → Lawson 晚餐` }
-        ],
-        quotes: [
-          `刻意改在官方預估人較少的「最低票價日」週日入園，早上在大白鯊時天空竟開始飄起雪來！因為下雪使人潮減少，不但免抽券直接走進超級任天堂世界，奇諾比奧咖啡店也不用預約直接入座，加上 Klook 贈送的 3,000 日圓餐券折抵，三個造型餐吃得超划算。`,
-          `最戲劇化的是排鷹馬飛行時，我的體型導致安全扣無法完全下壓而被請下車，結果工作人員致歉並送了兩張單項快通券！剛好讓大一跟大一媽開心地二刷哈利波特禁忌之旅，而我則愜意捕捉環球影城夜晚迷幻絢爛的燈光。`
-        ],
-        tip: `買完庫巴鑰匙圈不小心扯斷，拿去任天堂商店詢問能否維修，店員直接換了一個新的給我們並溫柔提醒「只能換一次喔」。`,
-        expenses: [
-          { cat: `購物其他`, item: `環球影城任天堂世界吊飾×3`, cost: 954 },
-          { cat: `餐飲`, item: `任天堂世界爆米花（未買造型桶）`, cost: 131 },
-          { cat: `餐飲`, item: `奇諾比奧咖啡店午餐（已折抵 3,000 日圓券）`, cost: 1314 },
-          { cat: `餐飲`, item: `咒術迴戰吉拿棒`, cost: 172 },
-          { cat: `餐飲`, item: `Lawson 泡麵與熟食晚餐`, cost: 438 }
-        ]
-      },
-      {
-        day: 5,
-        filterType: `market`,
-        date: `02/09（一）`,
-        title: `睡到自然醒：木津市場咖啡、今昔館與 2 公里天神橋筋巡禮`,
-        tags: [`慢活日常`, `木津・天神橋筋・梅田`],
-        onTripSpend: 4728,
-        preTripNote: `沒有周遊卡的後半段，開始隨意吃逛與 ICOCA 儲值`,
-        schedule: [
-          { time: `09:50–11:10`, text: `藥妝買暖暖包與 ICOCA 儲值 → 木津市場 Kaino 咖啡店早午餐` },
-          { time: `11:40–13:30`, text: `大阪生活今昔館（15 歲以下免費，體驗江戶大阪街景）` },
-          { time: `13:30–15:30`, text: `走完天神橋筋商店街（可頌、鯛魚燒、可樂餅）＋大阪天滿宮` },
-          { time: `16:10–18:00`, text: `大丸梅田店 13F 寶可夢中心大阪店 & Nintendo 大阪店轉扭蛋` },
-          { time: `18:00–20:15`, text: `梅田地下街買 551 肉包與串重可樂餅回飯店晚餐休息` },
-          { time: `20:30–23:00`, text: `搭車至鶴橋站與朋友一家在民宿聊天吃東西到深夜` }
-        ],
-        quotes: [
-          `因為前一天被雪冷到，一早先補齊暖暖包與護手霜，再走進木津市場裡的 Kaino 咖啡小店。店面小小的卻充滿日劇般的懷舊氣息，聽著鄰桌日本上班族小聲交談輕笑，再買盒三色草莓禮盒帶著吃，旅行瞬間慢了下來。`,
-          `走完兩公里多的天神橋筋商店街時，大一已累得喊著要回飯店；結果我一問「那還要不要去梅田寶可夢中心跟任天堂店？」他立刻滿血復活，我們還被慫恿轉了四顆紅白機搖桿扭蛋！晚上搭車到鶴橋跟同樣來大阪玩的朋友一家聚會敘舊到十一點才趕地鐵回房。`
-        ],
-        tip: `大阪生活今昔館 15 歲以下免費，親子同行只需買大人票，裡面巷弄穿梭感很適合拍照。`,
-        expenses: [
-          { cat: `購物其他`, item: `藥妝店暖暖包與護手霜`, cost: 132 },
-          { cat: `交通`, item: `ICOCA 卡×2 儲值`, cost: 807 },
-          { cat: `餐飲`, item: `木津市場 Kaino 咖啡店早午餐`, cost: 562 },
-          { cat: `購物其他`, item: `木津市場三色草莓禮盒一盒`, cost: 464 },
-          { cat: `購物其他`, item: `大阪生活今昔館門票（成人×2，15歲以下免費）`, cost: 254 },
-          { cat: `餐飲`, item: `Le Croissant 天神橋筋店可頌`, cost: 228 },
-          { cat: `餐飲`, item: `天神橋筋商店街鯛魚燒`, cost: 57 },
-          { cat: `餐飲`, item: `天神橋筋商店街可樂餅×2`, cost: 53 },
-          { cat: `購物其他`, item: `寶可夢中心大阪店限定徽章`, cost: 485 },
-          { cat: `購物其他`, item: `Nintendo 大阪店轉紅白機搖桿扭蛋×4`, cost: 484 },
-          { cat: `購物其他`, item: `Nintendo 大阪店周邊商品`, cost: 841 },
-          { cat: `餐飲`, item: `551 蓬萊肉包×2`, cost: 98 },
-          { cat: `餐飲`, item: `串重可樂餅×2`, cost: 50 },
-          { cat: `餐飲`, item: `Lawson 熟食宵夜`, cost: 213 }
-        ]
-      },
-      {
-        day: 6,
-        filterType: `market`,
-        date: `02/10（二）`,
-        title: `大阪廚房吃到飽：黑門市場小吃、難波八阪神社與伴手禮大採買`,
-        tags: [`採買最終日`, `黑門・難波・心齋橋`],
-        onTripSpend: 8271,
-        preTripNote: `最後一個完整遊玩日，把拌手禮與想吃的一網打盡`,
-        schedule: [
-          { time: `10:30–13:15`, text: `三張 ICOCA 儲值 → 黑門市場巡禮（豆腐、關東煮、鰻魚飯、扇貝、章魚仙貝）` },
-          { time: `13:15–13:50`, text: `散步至難波八阪神社參拜，求小吉扇籤與獅子頭吊飾` },
-          { time: `14:10–15:45`, text: `唐吉訶德道頓堀店大採買伴手禮` },
-          { time: `15:45–16:45`, text: `順路買 Le Croissant 心齋橋可頌 → 一蘭拉麵下午茶` },
-          { time: `18:30–20:15`, text: `心齋橋藥妝店最後補貨 → 全家超商晚餐（含木村拓哉推薦襪子）` }
-        ],
-        quotes: [
-          `黑門市場太好逛也太好買！先喝了濃郁的高橋無糖豆漿，接著在石橋關東煮、黑門三平小鰻魚飯、黑門藏銀大到吃不完的現壓章魚仙貝、魚福現烤扇貝與道樂章魚燒之間接力開吃。吃飽散步去難波八阪神社，大一抽到小吉扇籤並挑了獅子頭吊飾帶回台灣給兩位阿嬤保平安。`,
-          `唐吉訶德對面的一蘭原本還要等 50 多號，查了才發現那間是不含豬肉的特製湯頭分店；改散步回心齋橋路上順道買大一媽念念不忘的 Le Croissant 可頌，結果心齋橋巷弄裡的正宗豚骨一蘭只等了 10 分鐘就吃到！`
-        ],
-        tip: `晚上大一留在飯店打電動休息，我跟大一媽去心齋橋藥妝店補齊不到兩千元的零食伴手禮，還意外買到沖熱水真的有蛤蠣的超商方便湯。`,
-        expenses: [
-          { cat: `交通`, item: `ICOCA 卡×3 儲值（含翌日機場交通）`, cost: 1215 },
-          { cat: `餐飲`, item: `黑門市場高橋豆腐無糖豆漿`, cost: 61 },
-          { cat: `餐飲`, item: `黑門市場石橋食品小菜與關東煮`, cost: 253 },
-          { cat: `餐飲`, item: `黑門市場黑門三平小鰻魚飯×2`, cost: 306 },
-          { cat: `購物其他`, item: `黑門市場紀念品（布章）`, cost: 156 },
-          { cat: `餐飲`, item: `黑門市場黑門藏銀現壓章魚仙貝`, cost: 183 },
-          { cat: `餐飲`, item: `黑門市場魚福現烤扇貝`, cost: 203 },
-          { cat: `餐飲`, item: `黑門市場道樂章魚燒`, cost: 142 },
-          { cat: `購物其他`, item: `難波八阪神社紀念品（獅子頭吊飾等）`, cost: 406 },
-          { cat: `購物其他`, item: `唐吉訶德道頓堀店伴手禮`, cost: 1885 },
-          { cat: `餐飲`, item: `Le Croissant 心齋橋店可頌`, cost: 264 },
-          { cat: `餐飲`, item: `心齋橋商店街一蘭拉麵下午茶`, cost: 845 },
-          { cat: `購物其他`, item: `心齋橋商店街藥妝店零食伴手禮`, cost: 1953 },
-          { cat: `餐飲`, item: `全家便利商店熟食湯品晚餐＋襪子×2`, cost: 399 }
-        ]
-      },
-      {
-        day: 7,
-        filterType: `market`,
-        date: `02/11（三）`,
-        title: `假日電車應變與返台：從關西機場直奔大稻埕魯肉飯`,
-        tags: [`關西 ✈ 台北`, `台灣味收尾`],
-        onTripSpend: 1957,
-        preTripNote: `另含行前回程虎航機票＋加掛兩件 15kg 行李 $14,224`,
-        schedule: [
-          { time: `08:15–10:10`, text: `帶飯店早餐出發 → 遇日本國定假日，堺站轉急行線抵關西機場` },
-          { time: `10:10–11:30`, text: `自助行李托運 → 免稅店幫朋友買免稅菸 → 登機口會合` },
-          { time: `11:30–14:00`, text: `虎航班機返抵桃園機場（起飛約延誤 30 分鐘）` },
-          { time: `14:00–15:50`, text: `桃園機捷直奔台北車站 → 大稻埕魯肉飯道地台式午茶` },
-          { time: `15:50–17:00`, text: `北門站搭捷運轉七張與公車，傍晚五點平安回到台北溫暖的家` }
-        ],
-        quotes: [
-          `返程當天正好碰上日本國定假日（建國紀念日），南海電鐵往機場的急行車次變少。一開始先跳上普通車，查詢後發現普通車要搭 70 分鐘而急行只需 40 分鐘，當機立斷在急行車有停靠的堺站下車換乘，成功在 10:10 抵達機場，有驚無險完成免稅店朋友託買任務後登機。`,
-          `吃了一週美味的拉麵、串炸與大阪燒，一下飛機全家最想念的還是台灣味！我們捨棄北車美食街，直接走去吃大稻埕魯肉飯，油亮的腿庫焢肉配上滷白菜與蘿蔔排骨湯，滿滿一桌只花 NT$ 535，瞬間覺得台灣小吃果然最讚。`
-        ],
-        tip: `遇上日本國定假日時南海電鐵班表與平日不同，上車前先確認車種停靠時間，善用大站轉乘急行能省下近半小時。`,
-        expenses: [
-          { cat: `購物其他`, item: `關西機場免稅商店（朋友託買菸品）`, cost: 831 },
-          { cat: `交通`, item: `桃園機場捷運至台北車站（3人）`, cost: 480 },
-          { cat: `餐飲`, item: `大稻埕魯肉飯（焢肉、腿庫、滷白菜、蘿蔔排骨湯）`, cost: 535 },
-          { cat: `交通`, item: `捷運北門站至七張捷運站`, cost: 90 },
-          { cat: `交通`, item: `七張捷運站轉乘公車返家`, cost: 21 }
-        ]
-      }
+    // 1. Pass ROI Data (10 attractions across Day 2 & Day 3)
+    const passAttractions = [
+      { id: `tsutenkaku-slider`, day: `Day 2`, name: `通天閣 Tower Slider`, price: 201, checked: true },
+      { id: `tsutenkaku-dive`, day: `Day 2`, name: `通天閣 Dive & Walk`, price: 603, checked: true },
+      { id: `tsutenkaku-obs`, day: `Day 2`, name: `通天閣一般展望台`, price: 241, checked: true },
+      { id: `gozabune`, day: `Day 2`, name: `大阪城御座船`, price: 362, checked: true },
+      { id: `wonder-cruise`, day: `Day 2`, name: `道頓堀水上觀光船`, price: 402, checked: true },
+      { id: `kaiyodo`, day: `Day 3`, name: `海洋堂模型博物館`, price: 201, checked: true },
+      { id: `osaka-castle`, day: `Day 3`, name: `大阪城天守閣`, price: 242, checked: true },
+      { id: `santa-maria`, day: `Day 3`, name: `聖瑪麗亞號帆船`, price: 326, checked: true },
+      { id: `ferris-wheel`, day: `Day 3`, name: `天保山大摩天輪`, price: 181, checked: true },
+      { id: `cosmo-tower`, day: `Day 3`, name: `咲洲宇宙塔展望台`, price: 221, checked: true }
     ];
 
-    const PASS_ATTRACTIONS = [
-      { id: `p1`, day: 2, name: `通天閣 Tower Slider`, price: 201 },
-      { id: `p2`, day: 2, name: `通天閣 Dive & Walk`, price: 603 },
-      { id: `p3`, day: 2, name: `通天閣一般展望台`, price: 241 },
-      { id: `p4`, day: 2, name: `大阪城御座船`, price: 362 },
-      { id: `p5`, day: 2, name: `道頓堀水上觀光船`, price: 402 },
-      { id: `p6`, day: 3, name: `海洋堂模型博物館`, price: 201 },
-      { id: `p7`, day: 3, name: `大阪城天守閣`, price: 242 },
-      { id: `p8`, day: 3, name: `聖瑪麗亞號觀光帆船`, price: 326 },
-      { id: `p9`, day: 3, name: `天保山大摩天輪`, price: 181 },
-      { id: `p10`, day: 3, name: `咲洲宇宙塔展望台`, price: 221 }
-    ];
+    const PASS_UNIT_COST = 940;
 
-    const ALL_EXPENSES = [
-      { day: `行前`, cat: `機酒票券`, item: `飛買家日本 SIM 卡 7 日吃到飽（買一送一）`, cost: 864 },
-      { day: `行前`, cat: `機酒票券`, item: `去程華航台北－大阪機票（3 人含稅，桃園二航）`, cost: 24855 },
-      { day: `行前`, cat: `機酒票券`, item: `Henn na Hotel 心齋橋 6 晚住宿（附早午晚點心飲品）`, cost: 17897 },
-      { day: `行前`, cat: `機酒票券`, item: `大阪周遊卡二日券×3 張（Klook）`, cost: 2820 },
-      { day: `行前`, cat: `機酒票券`, item: `大阪環球影城門票×3 張（Klook 附餐飲抵用）`, cost: 5737 },
-      { day: `行前`, cat: `機酒票券`, item: `回程虎航大阪－台北機票（3 人含稅＋2 件 15kg 行李）`, cost: 14224 }
-    ];
-
-    DAYS_DATA.forEach(function (d) {
-      d.expenses.forEach(function (e) {
-        ALL_EXPENSES.push({
-          day: `Day ${d.day}`,
-          cat: e.cat,
-          item: e.item,
-          cost: e.cost
-        });
-      });
-    });
-
-    /* ============================
-       2. MAP ZONE INTERACTION
-       ============================ */
-    function selectZone(zoneKey) {
-      const data = ZONE_DATA[zoneKey];
-      if (!data) return;
-
-      const kicker = document.getElementById('zi-kicker');
-      const title = document.getElementById('zi-title');
-      const desc = document.getElementById('zi-desc');
-      const list = document.getElementById('zi-list');
-
-      if (kicker) kicker.textContent = data.kicker;
-      if (title) title.textContent = data.title;
-      if (desc) desc.textContent = data.desc;
-      if (list) {
-        list.innerHTML = data.bullets.map(function (b) {
-          return `<li>${b}</li>`;
-        }).join('');
-      }
-
-      document.querySelectorAll('.zone-pill').forEach(function (btn) {
-        if (btn.dataset.zone === zoneKey) {
-          btn.classList.add('is-active');
-        } else {
-          btn.classList.remove('is-active');
-        }
-      });
-    }
-
-    /* ============================
-       3. DAYS TIMELINE RENDERING
-       ============================ */
-    let currentDayFilter = 'all';
-    let allDrawersExpanded = false;
-
-    function renderDays() {
-      const container = document.getElementById('days-container');
+    function renderRoiSimulator() {
+      const container = document.getElementById('roi-checklist');
       if (!container) return;
 
-      const filtered = DAYS_DATA.filter(function (d) {
-        if (currentDayFilter === 'all') return true;
-        return d.filterType === currentDayFilter;
-      });
+      container.innerHTML = passAttractions.map((item, idx) => `
+        <button type="button" class="roi-toggle" aria-pressed="${item.checked ? 'true' : 'false'}" onclick="toggleRoiItem(${idx})">
+          <span class="roi-toggle-left">
+            <span class="roi-box-mark" aria-hidden="true">${item.checked ? '✓' : ''}</span>
+            <span>${item.day} · ${item.name}</span>
+          </span>
+          <span class="roi-price">$${item.price}</span>
+        </button>
+      `).join('');
 
-      container.innerHTML = filtered.map(function (d) {
-        const dayTotal = d.expenses.reduce(function (sum, e) { return sum + e.cost; }, 0);
-        const tagHtml = d.tags.map(function (t, idx) {
-          const cls = (d.filterType === 'usj' && idx === 0) ? `tag-square is-cinnabar` : `tag-square`;
-          return `<span class="${cls}">${t}</span>`;
-        }).join('');
-
-        const scheduleHtml = d.schedule.map(function (s) {
-          return `<li class="timeline-item"><span class="timeline-time">${s.time}</span><span>${s.text}</span></li>`;
-        }).join('');
-
-        const quotesHtml = d.quotes.map(function (q) {
-          return `<blockquote class="journal-quote">${q}</blockquote>`;
-        }).join('');
-
-        const expenseRowsHtml = d.expenses.map(function (e) {
-          return `<tr><td>${e.cat}</td><td>${e.item}</td><td class="num">NT$ ${e.cost.toLocaleString()}</td></tr>`;
-        }).join('');
-
-        const highlightCls = d.highlightClass ? ` ${d.highlightClass}` : '';
-        const hiddenAttr = allDrawersExpanded ? '' : ' hidden';
-        const btnText = allDrawersExpanded ? '收合當日花費明細' : `展開當日花費明細（${d.expenses.length} 筆）`;
-
-        return `
-          <article class="day-entry${highlightCls}" id="day-${d.day}">
-            <div class="day-header">
-              <div>
-                <div class="day-badge-row">
-                  <span class="mono-kicker">DAY 0${d.day} · ${d.date}</span>
-                  ${tagHtml}
-                </div>
-                <h3 class="day-title">${d.title}</h3>
-              </div>
-              <div class="day-spend-box">
-                <span class="cjk-label" style="display:block;">當日現地支出</span>
-                <div class="day-spend-value">NT$ ${dayTotal.toLocaleString()}</div>
-              </div>
-            </div>
-
-            <div class="day-body-grid">
-              <div>
-                <span class="cjk-label" style="display:block; margin-bottom: 0.5rem;">時間軸路線</span>
-                <ul class="timeline-list">${scheduleHtml}</ul>
-              </div>
-              <div class="journal-notes">
-                <span class="cjk-label">阿丁的手帳隨筆</span>
-                ${quotesHtml}
-                <div class="journal-takeaway">
-                  <i data-lucide="bookmark" width="16" height="16" style="flex-shrink:0; margin-top:3px;" aria-hidden="true"></i>
-                  <span>${d.tip}</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="day-drawer-bar">
-              <span class="prose-muted" style="font-size: 0.85rem;">${d.preTripNote}</span>
-              <button type="button" class="btn btn-subtle" aria-expanded="${allDrawersExpanded ? 'true' : 'false'}" aria-controls="drawer-day-${d.day}" onclick="toggleDayDrawer(${d.day}, this)">
-                ${btnText}
-              </button>
-            </div>
-
-            <div class="day-expense-panel" id="drawer-day-${d.day}"${hiddenAttr}>
-              <table class="mini-ledger">
-                <thead>
-                  <tr><th>分類</th><th>支出項目</th><th class="num">金額</th></tr>
-                </thead>
-                <tbody>
-                  ${expenseRowsHtml}
-                  <tr>
-                    <td colspan="2"><strong>Day ${d.day} 現地合計</strong></td>
-                    <td class="num"><strong>NT$ ${dayTotal.toLocaleString()}</strong></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
+      updateRoiTotals();
     }
 
-    function filterDays(filterType) {
-      currentDayFilter = filterType;
-      document.querySelectorAll('[data-day-filter]').forEach(function (btn) {
-        if (btn.dataset.dayFilter === filterType) {
-          btn.classList.add('is-active');
-        } else {
-          btn.classList.remove('is-active');
-        }
-      });
-      renderDays();
-    }
+    function updateRoiTotals() {
+      const sum = passAttractions.reduce((acc, item) => acc + (item.checked ? item.price : 0), 0);
+      const diff = sum - PASS_UNIT_COST;
+      const familyDiff = diff * 3;
 
-    function toggleDayDrawer(dayNum, btn) {
-      const panel = document.getElementById(`drawer-day-${dayNum}`);
-      if (!panel) return;
-      const isHidden = panel.hasAttribute('hidden');
-      if (isHidden) {
-        panel.removeAttribute('hidden');
-        if (btn) {
-          btn.setAttribute('aria-expanded', 'true');
-          btn.textContent = `收合當日花費明細`;
-        }
-      } else {
-        panel.setAttribute('hidden', '');
-        const dayObj = DAYS_DATA.find(function (d) { return d.day === dayNum; });
-        const cnt = dayObj ? dayObj.expenses.length : 0;
-        if (btn) {
-          btn.setAttribute('aria-expanded', 'false');
-          btn.textContent = `展開當日花費明細（${cnt} 筆）`;
-        }
-      }
-    }
+      const origEl = document.getElementById('roi-original-total');
+      const netEl = document.getElementById('roi-net-savings');
+      const famEl = document.getElementById('roi-family-savings');
+      const statusEl = document.getElementById('roi-status-text');
 
-    function toggleAllDrawers() {
-      allDrawersExpanded = !allDrawersExpanded;
-      const btn = document.getElementById('toggle-all-drawers-btn');
-      if (btn) {
-        const span = btn.querySelector('span');
-        if (span) {
-          span.textContent = allDrawersExpanded ? `收合全部當日花費明細` : `展開全部當日花費明細`;
-        }
-        if (allDrawersExpanded) {
-          btn.classList.add('is-active');
-        } else {
-          btn.classList.remove('is-active');
-        }
-      }
-      renderDays();
-    }
-
-    /* ============================
-       4. OSAKA AMAZING PASS SIMULATOR
-       ============================ */
-    const selectedPassIds = new Set(PASS_ATTRACTIONS.map(function (a) { return a.id; }));
-
-    function renderPassChecklist() {
-      const wrap = document.getElementById('pass-checklist');
-      if (!wrap) return;
-      wrap.innerHTML = PASS_ATTRACTIONS.map(function (a) {
-        const checked = selectedPassIds.has(a.id) ? ' checked' : '';
-        return `
-          <label class="pass-check-item" for="chk-${a.id}">
-            <span class="pass-check-left">
-              <input type="checkbox" id="chk-${a.id}"${checked} onchange="togglePassItem('${a.id}', this.checked)">
-              <span>${a.name}</span>
-            </span>
-            <span class="num-tabular" style="font-size: 0.8125rem; color: var(--secondary);">$${a.price}</span>
-          </label>
-        `;
-      }).join('');
-      updatePassSummary();
-    }
-
-    function togglePassItem(id, isChecked) {
-      if (isChecked) {
-        selectedPassIds.add(id);
-      } else {
-        selectedPassIds.delete(id);
-      }
-      updatePassSummary();
-    }
-
-    function setPassPreset(mode) {
-      selectedPassIds.clear();
-      if (mode === 'all') {
-        PASS_ATTRACTIONS.forEach(function (a) { selectedPassIds.add(a.id); });
-      } else if (mode === 'day2') {
-        PASS_ATTRACTIONS.filter(function (a) { return a.day === 2; }).forEach(function (a) {
-          selectedPassIds.add(a.id);
-        });
-      }
-      renderPassChecklist();
-    }
-
-    function updatePassSummary() {
-      const passCost = 940;
-      let rawSum = 0;
-      let count = 0;
-      PASS_ATTRACTIONS.forEach(function (a) {
-        if (selectedPassIds.has(a.id)) {
-          rawSum += a.price;
-          count += 1;
-        }
-      });
-      const diff = rawSum - passCost;
-      const famDiff = diff * 3;
-      const ratio = Math.round((rawSum / passCost) * 100);
-
-      const countEl = document.getElementById('pass-count');
-      const rawEl = document.getElementById('pass-raw-total');
-      const savEl = document.getElementById('pass-savings');
-      const famEl = document.getElementById('pass-family-savings');
-      const verEl = document.getElementById('pass-verdict');
-
-      if (countEl) countEl.textContent = `${count} 項`;
-      if (rawEl) rawEl.textContent = `NT$ ${rawSum.toLocaleString()}`;
-
-      if (savEl) {
-        savEl.textContent = diff >= 0 ? `+NT$ ${diff.toLocaleString()}` : `-NT$ ${Math.abs(diff).toLocaleString()}`;
-        savEl.style.color = diff >= 0 ? 'var(--positive)' : 'var(--tertiary)';
+      if (origEl) origEl.textContent = `NT$${sum.toLocaleString('en-US')}`;
+      if (netEl) {
+        netEl.textContent = diff >= 0 ? `+NT$${diff.toLocaleString('en-US')}` : `-NT$${Math.abs(diff).toLocaleString('en-US')}`;
       }
       if (famEl) {
-        famEl.textContent = famDiff >= 0 ? `+NT$ ${famDiff.toLocaleString()}` : `-NT$ ${Math.abs(famDiff).toLocaleString()}`;
-        famEl.style.color = famDiff >= 0 ? 'var(--positive)' : 'var(--tertiary)';
+        famEl.textContent = familyDiff >= 0 ? `NT$${familyDiff.toLocaleString('en-US')}` : `-NT$${Math.abs(familyDiff).toLocaleString('en-US')}`;
       }
-      if (verEl) {
+      if (statusEl) {
         if (diff >= 0) {
-          verEl.textContent = `已超過二日券票價（回本率 ${ratio}%），加上兩天大阪地鐵免費無限搭，買周遊卡相當划算！`;
+          const pct = Math.round((sum / PASS_UNIT_COST) * 100);
+          statusEl.textContent = `已回本（景點價值達購卡價 ${pct}%，尚未計入兩日免費地鐵車資）`;
         } else {
-          verEl.textContent = `目前門票合計尚差 NT$ ${Math.abs(diff).toLocaleString()} 才追上二日券成本（含多趟地鐵車資則可能打平），建議評估是否改單買門票。`;
+          statusEl.textContent = `距離單純門票回本還差 NT$${Math.abs(diff).toLocaleString('en-US')}（加上兩天搭地鐵通常仍划算）`;
         }
       }
     }
 
-    /* ============================
-       5. BUDGET CHART & LEDGER
-       ============================ */
-    let budgetChartInstance = null;
-
-    function getCssVar(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    function toggleRoiItem(index) {
+      if (index < 0 || index >= passAttractions.length) return;
+      passAttractions[index].checked = !passAttractions[index].checked;
+      renderRoiSimulator();
     }
 
-    function renderBudgetChart(mode) {
-      const canvas = document.getElementById('budgetChart');
-      if (!canvas || typeof window.Chart !== 'function') return;
+    function resetRoiAll() {
+      passAttractions.forEach((item) => { item.checked = true; });
+      renderRoiSimulator();
+    }
 
-      if (budgetChartInstance) {
-        budgetChartInstance.destroy();
+    // 2. Complete 67-item Expense Ledger (Sum = 102,333 exact)
+    const expenseItems = [
+      // Category 1: 機票住宿票券 (6 items = 66,397)
+      { day: `行前預訂`, cat: `機票住宿票券`, name: `飛買家日本 SIM 卡 7 日吃到飽（買一送一）`, amount: 864 },
+      { day: `行前預訂`, cat: `機票住宿票券`, name: `去程華航機票（02/05 桃園二航廈→關西，三人含稅）`, amount: 24855 },
+      { day: `行前預訂`, cat: `機票住宿票券`, name: `Henn na Hotel 心齋橋連住 6 晚附早餐（85,822 日圓）`, amount: 17897 },
+      { day: `行前預訂`, cat: `機票住宿票券`, name: `大阪周遊卡二日券 × 3（Klook）`, amount: 2820 },
+      { day: `行前預訂`, cat: `機票住宿票券`, name: `大阪環球影城門票 × 3（Klook 02/08 場次）`, amount: 5737 },
+      { day: `行前預訂`, cat: `機票住宿票券`, name: `回程虎航機票（02/11 關西→桃園，三人含兩件 15kg 行李與稅金）`, amount: 14224 },
+
+      // Category 2: 交通費用 (7 items = 5,285)
+      { day: `Day 1`, cat: `交通費用`, name: `KKday 桃園機場接送（05:00 特斯拉）`, amount: 854 },
+      { day: `Day 1`, cat: `交通費用`, name: `ICOCA 卡 × 1（含押金 500 日圓）＋ 儲值 8,500 日圓`, amount: 1818 },
+      { day: `Day 5`, cat: `交通費用`, name: `ICOCA 卡 × 2 儲值`, amount: 807 },
+      { day: `Day 6`, cat: `交通費用`, name: `ICOCA 卡 × 3 儲值`, amount: 1215 },
+      { day: `Day 7`, cat: `交通費用`, name: `桃園機場捷運至台北車站`, amount: 480 },
+      { day: `Day 7`, cat: `交通費用`, name: `台北捷運北門站至七張站`, amount: 90 },
+      { day: `Day 7`, cat: `交通費用`, name: `七張捷運站搭公車返回木柵家`, amount: 21 },
+
+      // Category 3: 餐飲費用 (23 items = 14,655)
+      { day: `Day 1`, cat: `餐飲費用`, name: `鶴丸饂飩本舖午餐（烏龍麵、丼飯與炸物）`, amount: 471 },
+      { day: `Day 1`, cat: `餐飲費用`, name: `神乃咖啡（與高中朋友一家敘舊）`, amount: 551 },
+      { day: `Day 1`, cat: `餐飲費用`, name: `鶴橋風月大阪燒晚餐`, amount: 958 },
+      { day: `Day 1`, cat: `餐飲費用`, name: `天然鯛燒甜點`, amount: 60 },
+      { day: `Day 1`, cat: `餐飲費用`, name: `Lawson 冰結調酒與洋芋片宵夜`, amount: 101 },
+      { day: `Day 2`, cat: `餐飲費用`, name: `通天閣冰淇淋`, amount: 107 },
+      { day: `Day 2`, cat: `餐飲費用`, name: `たこ天（Takoten）章魚燒`, amount: 122 },
+      { day: `Day 2`, cat: `餐飲費用`, name: `達摩串炸通天閣店午餐（含低消氣泡酒）`, amount: 756 },
+      { day: `Day 2`, cat: `餐飲費用`, name: `國產牛燒肉放題あぶりや（Aburiya，九折後含酒水）`, amount: 3296 },
+      { day: `Day 2`, cat: `餐飲費用`, name: `Lawson 大一巧克力麵包條宵夜`, amount: 65 },
+      { day: `Day 3`, cat: `餐飲費用`, name: `大阪城金平糖`, amount: 118 },
+      { day: `Day 3`, cat: `餐飲費用`, name: `吉野家午餐`, amount: 370 },
+      { day: `Day 3`, cat: `餐飲費用`, name: `海遊館限定冰淇淋`, amount: 105 },
+      { day: `Day 3`, cat: `餐飲費用`, name: `聖瑪麗亞號船上餐點（炸雞塊與熱綠茶）`, amount: 152 },
+      { day: `Day 3`, cat: `餐飲費用`, name: `Mister Donut 甜甜圈`, amount: 73 },
+      { day: `Day 3`, cat: `餐飲費用`, name: `餃子王將晚餐`, amount: 843 },
+      { day: `Day 4`, cat: `餐飲費用`, name: `環球影城任天堂世界爆米花`, amount: 131 },
+      { day: `Day 4`, cat: `餐飲費用`, name: `奇諾比奧咖啡店午餐（折抵 3,000 日圓後）`, amount: 1314 },
+      { day: `Day 4`, cat: `餐飲費用`, name: `環球影城咒術迴戰吉拿棒`, amount: 172 },
+      { day: `Day 4`, cat: `餐飲費用`, name: `Lawson 泡麵與熟食晚餐`, amount: 438 },
+      { day: `Day 5`, cat: `餐飲費用`, name: `木津市場 Kaino 咖啡店早午餐`, amount: 562 },
+      { day: `Day 5`, cat: `餐飲費用`, name: `Le Croissant 天神橋筋店可頌`, amount: 228 },
+      { day: `Day 5`, cat: `餐飲費用`, name: `天神橋筋商店街鯛魚燒`, amount: 57 },
+      { day: `Day 5`, cat: `餐飲費用`, name: `天神橋筋商店街可樂餅 × 2`, amount: 53 },
+      { day: `Day 5`, cat: `餐飲費用`, name: `551 肉包 × 2`, amount: 98 },
+      { day: `Day 5`, cat: `餐飲費用`, name: `串重可樂餅 × 2`, amount: 50 },
+      { day: `Day 5`, cat: `餐飲費用`, name: `Lawson 熟食宵夜`, amount: 213 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `黑門市場高橋豆腐無糖豆漿`, amount: 61 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `黑門市場石橋食品小菜與關東煮`, amount: 253 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `黑門市場黑門三平小鰻魚飯 × 2`, amount: 306 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `黑門市場黑門藏銀現壓章魚仙貝`, amount: 183 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `黑門市場魚福現烤扇貝`, amount: 203 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `黑門市場道樂章魚燒`, amount: 142 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `Le Croissant 心齋橋店可頌`, amount: 264 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `心齋橋商店街一蘭拉麵下午茶`, amount: 845 },
+      { day: `Day 6`, cat: `餐飲費用`, name: `全家便利商店晚餐（含襪子 × 2）`, amount: 399 },
+      { day: `Day 7`, cat: `餐飲費用`, name: `台北大稻埕魯肉飯台式午茶餐`, amount: 535 },
+
+      // Category 4: 購物與其他 (15 items = 15,996)
+      { day: `Day 1`, cat: `購物與其他`, name: `藥妝店眼藥水（替家中長輩購買）`, amount: 142 },
+      { day: `Day 1`, cat: `購物與其他`, name: `寶可夢中心心齋橋店（大丸 9F）`, amount: 993 },
+      { day: `Day 3`, cat: `購物與其他`, name: `大創餅乾糖果`, amount: 197 },
+      { day: `Day 3`, cat: `購物與其他`, name: `天保山手作擬真拉麵吊飾`, amount: 376 },
+      { day: `Day 3`, cat: `購物與其他`, name: `心齋橋 Skechers 專賣店防水走路鞋 × 2`, amount: 5443 },
+      { day: `Day 4`, cat: `購物與其他`, name: `環球影城任天堂世界吊飾 × 3`, amount: 954 },
+      { day: `Day 5`, cat: `購物與其他`, name: `藥妝店暖暖包與護手霜`, amount: 132 },
+      { day: `Day 5`, cat: `購物與其他`, name: `木津市場三色草莓禮盒`, amount: 464 },
+      { day: `Day 5`, cat: `購物與其他`, name: `大阪生活今昔館門票（成人 × 2，15 歲以下免費）`, amount: 254 },
+      { day: `Day 5`, cat: `購物與其他`, name: `寶可夢中心大阪店限定徽章（大丸梅田 13F）`, amount: 485 },
+      { day: `Day 5`, cat: `購物與其他`, name: `Nintendo 大阪店紅白機搖桿扭蛋 × 4`, amount: 484 },
+      { day: `Day 5`, cat: `購物與其他`, name: `Nintendo 大阪店其他任天堂周邊`, amount: 841 },
+      { day: `Day 6`, cat: `購物與其他`, name: `黑門市場紀念品布章`, amount: 156 },
+      { day: `Day 6`, cat: `購物與其他`, name: `難波八阪神社紀念品 × 4（獅子頭吊飾＋扇籤）`, amount: 406 },
+      { day: `Day 6`, cat: `購物與其他`, name: `唐吉訶德道頓堀店伴手禮採買`, amount: 1885 },
+      { day: `Day 6`, cat: `購物與其他`, name: `心齋橋商店街藥妝店伴手禮`, amount: 1953 },
+      { day: `Day 7`, cat: `購物與其他`, name: `關西機場免稅商店（友人託買菸品）`, amount: 831 }
+    ];
+
+    function renderLedgerRows(rows) {
+      const tbody = document.getElementById('ledger-tbody');
+      const countEl = document.getElementById('ledger-count-label');
+      const totalEl = document.getElementById('ledger-total-val');
+      if (!tbody) return;
+
+      const total = rows.reduce((sum, r) => sum + r.amount, 0);
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: var(--space-lg); color: var(--on-surface-variant);">找不到符合篩選條件的花費項目，請試著清空關鍵字或重設篩選。</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map((r) => `
+          <tr>
+            <td style="white-space:nowrap; font-family:var(--font-label); font-size:0.8125rem;">${r.day}</td>
+            <td><span class="cat-tag">${r.cat}</span></td>
+            <td>${r.name}</td>
+            <td class="td-num">$${r.amount.toLocaleString('en-US')}</td>
+          </tr>
+        `).join('');
       }
 
-      const moss = getCssVar('--data-1') || '#4a5d46';
-      const cinnabar = getCssVar('--data-2') || '#9e3b2b';
-      const sumi = getCssVar('--data-3') || '#1c1b18';
-      const ochre = getCssVar('--data-4') || '#8a6f48';
-      const gridColor = getCssVar('--outline-variant') || '#d2cbbd';
-      const inkColor = getCssVar('--on-surface') || '#1c1b18';
-      const titleEl = document.getElementById('chart-title');
+      if (countEl) countEl.textContent = `目前顯示 ${rows.length} 筆項目（總計 ${expenseItems.length} 筆）`;
+      if (totalEl) totalEl.textContent = `NT$${total.toLocaleString('en-US')}`;
+    }
 
-      if (mode === 'category') {
-        if (titleEl) titleEl.textContent = `四大類總支出結構（總計 NT$ 102,333）`;
-        budgetChartInstance = new window.Chart(canvas.getContext('2d'), {
+    function applyLedgerFilters() {
+      const catEl = document.getElementById('filter-cat');
+      const dayEl = document.getElementById('filter-day');
+      const kwEl = document.getElementById('filter-kw');
+
+      const catVal = catEl ? catEl.value : 'all';
+      const dayVal = dayEl ? dayEl.value : 'all';
+      const kwVal = kwEl ? kwEl.value.trim().toLowerCase() : '';
+
+      const filtered = expenseItems.filter((item) => {
+        const matchCat = catVal === 'all' || item.cat === catVal;
+        const matchDay = dayVal === 'all' || item.day === dayVal;
+        const matchKw = !kwVal || item.name.toLowerCase().includes(kwVal) || item.cat.toLowerCase().includes(kwVal) || item.day.toLowerCase().includes(kwVal);
+        return matchCat && matchDay && matchKw;
+      });
+
+      renderLedgerRows(filtered);
+    }
+
+    function resetLedgerFilters() {
+      const catEl = document.getElementById('filter-cat');
+      const dayEl = document.getElementById('filter-day');
+      const kwEl = document.getElementById('filter-kw');
+      if (catEl) catEl.value = 'all';
+      if (dayEl) dayEl.value = 'all';
+      if (kwEl) kwEl.value = '';
+      renderLedgerRows(expenseItems);
+    }
+
+    // 3. Charts using :root tokens
+    function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      const styles = getComputedStyle(document.documentElement);
+      const cMoss = styles.getPropertyValue('--data-1').trim() || '#4a5d46';
+      const cCinnabar = styles.getPropertyValue('--data-2').trim() || '#9e3b2b';
+      const cSumi = styles.getPropertyValue('--data-3').trim() || '#1c1b18';
+      const cOchre = styles.getPropertyValue('--data-4').trim() || '#8a6f48';
+      const cGrid = styles.getPropertyValue('--outline-variant').trim() || '#d2cbbd';
+      const cText = styles.getPropertyValue('--on-surface').trim() || '#1c1b18';
+      const cMuted = styles.getPropertyValue('--on-surface-variant').trim() || '#5e5a51';
+      const fontMono = styles.getPropertyValue('--font-label').trim() || 'monospace';
+
+      const catCanvas = document.getElementById('categoryChart');
+      if (catCanvas) {
+        new Chart(catCanvas, {
           type: 'bar',
           data: {
-            labels: [
-              `1. 機票・住宿・網卡・票券 (64.9%)`,
-              `2. 購物與伴手禮・小額門票 (15.6%)`,
-              `3. 餐飲・點心・宵夜 (14.3%)`,
-              `4. 交通費用 (5.2%)`
-            ],
+            labels: [`機酒網卡票券`, `購物與其他`, `餐飲費用`, `交通費用`],
             datasets: [{
-              label: `支出金額（NT$）`,
+              label: `金額（NT$）`,
               data: [66397, 15996, 14655, 5285],
-              backgroundColor: [moss, cinnabar, sumi, ochre],
-              borderRadius: 2,
-              barThickness: 30
+              backgroundColor: [cMoss, cCinnabar, cOchre, cSumi],
+              borderWidth: 0,
+              borderRadius: 2
             }]
           },
           options: {
@@ -2144,90 +1922,70 @@
               legend: { display: false },
               tooltip: {
                 callbacks: {
-                  label: function (ctx) {
-                    return ` NT$ ${Number(ctx.raw).toLocaleString()}`;
-                  }
+                  label: (ctx) => ` NT$${Number(ctx.raw).toLocaleString('en-US')}（${((ctx.raw / 102333) * 100).toFixed(1)}%）`
                 }
               }
             },
             scales: {
               x: {
-                grid: { color: gridColor },
+                grid: { color: cGrid },
                 ticks: {
-                  color: inkColor,
-                  callback: function (val) { return `$${Number(val).toLocaleString()}`; }
+                  color: cMuted,
+                  font: { family: fontMono, size: 11 },
+                  callback: (val) => `$${(val / 1000)}k`
                 }
               },
               y: {
                 grid: { display: false },
-                ticks: { color: inkColor, font: { size: 13 } }
+                ticks: {
+                  color: cText,
+                  font: { family: fontMono, size: 12, weight: '500' }
+                }
               }
             }
           }
         });
-      } else {
-        if (titleEl) titleEl.textContent = `七日現地每日花費趨勢（不含行前機酒與票券，合計 NT$ 35,936）`;
-        budgetChartInstance = new window.Chart(canvas.getContext('2d'), {
+      }
+
+      const dayCanvas = document.getElementById('dailyChart');
+      if (dayCanvas) {
+        new Chart(dayCanvas, {
           type: 'bar',
           data: {
-            labels: [
-              `Day 1 02/05`,
-              `Day 2 02/06`,
-              `Day 3 02/07`,
-              `Day 4 02/08`,
-              `Day 5 02/09`,
-              `Day 6 02/10`,
-              `Day 7 02/11`
-            ],
-            datasets: [
-              {
-                label: `餐飲`,
-                data: [2141, 4346, 1661, 2055, 1261, 2656, 535],
-                backgroundColor: sumi,
-                borderRadius: 1
-              },
-              {
-                label: `購物與門票`,
-                data: [1135, 0, 6016, 954, 2660, 4400, 831],
-                backgroundColor: cinnabar,
-                borderRadius: 1
-              },
-              {
-                label: `交通與儲值`,
-                data: [2672, 0, 0, 0, 807, 1215, 591],
-                backgroundColor: ochre,
-                borderRadius: 1
-              }
-            ]
+            labels: [`Day 1`, `Day 2`, `Day 3`, `Day 4`, `Day 5`, `Day 6`, `Day 7`],
+            datasets: [{
+              label: `當日在地支出（NT$）`,
+              data: [5094, 4346, 7677, 3009, 4728, 8271, 1957],
+              backgroundColor: [cMoss, cMoss, cCinnabar, cMoss, cMoss, cCinnabar, cOchre],
+              borderWidth: 0,
+              borderRadius: 2
+            }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-              legend: {
-                position: 'top',
-                labels: { color: inkColor }
-              },
+              legend: { display: false },
               tooltip: {
                 callbacks: {
-                  label: function (ctx) {
-                    return ` ${ctx.dataset.label}: NT$ ${Number(ctx.raw).toLocaleString()}`;
-                  }
+                  label: (ctx) => ` 當日在地花費：NT$${Number(ctx.raw).toLocaleString('en-US')}`
                 }
               }
             },
             scales: {
               x: {
-                stacked: true,
                 grid: { display: false },
-                ticks: { color: inkColor }
+                ticks: {
+                  color: cText,
+                  font: { family: fontMono, size: 11 }
+                }
               },
               y: {
-                stacked: true,
-                grid: { color: gridColor },
+                grid: { color: cGrid },
                 ticks: {
-                  color: inkColor,
-                  callback: function (val) { return `$${Number(val).toLocaleString()}`; }
+                  color: cMuted,
+                  font: { family: fontMono, size: 11 },
+                  callback: (val) => `$${val.toLocaleString('en-US')}`
                 }
               }
             }
@@ -2236,104 +1994,13 @@
       }
     }
 
-    function switchChartMode(mode) {
-      const btnCat = document.getElementById('btn-chart-cat');
-      const btnDaily = document.getElementById('btn-chart-daily');
-      if (btnCat && btnDaily) {
-        if (mode === 'category') {
-          btnCat.classList.add('is-active');
-          btnDaily.classList.remove('is-active');
-        } else {
-          btnDaily.classList.add('is-active');
-          btnCat.classList.remove('is-active');
-        }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
       }
-      renderBudgetChart(mode);
-    }
-
-    function renderLedger() {
-      const searchEl = document.getElementById('ledger-search');
-      const catEl = document.getElementById('ledger-cat');
-      const dayEl = document.getElementById('ledger-day');
-      const tbody = document.getElementById('ledger-tbody');
-      const countEl = document.getElementById('ledger-count-label');
-      const subEl = document.getElementById('ledger-subtotal');
-
-      if (!tbody) return;
-
-      const q = searchEl ? searchEl.value.trim().toLowerCase() : '';
-      const catVal = catEl ? catEl.value : 'all';
-      const dayVal = dayEl ? dayEl.value : 'all';
-
-      const rows = ALL_EXPENSES.filter(function (row) {
-        if (catVal !== 'all' && row.cat !== catVal) return false;
-        if (dayVal !== 'all' && row.day !== dayVal) return false;
-        if (q && !row.item.toLowerCase().includes(q) && !row.cat.toLowerCase().includes(q)) return false;
-        return true;
-      });
-
-      const subtotal = rows.reduce(function (sum, r) { return sum + r.cost; }, 0);
-
-      if (countEl) countEl.textContent = `顯示 ${rows.length} 筆項目（總計 ${ALL_EXPENSES.length} 筆）`;
-      if (subEl) subEl.textContent = `NT$ ${subtotal.toLocaleString()}`;
-
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding: 1.5rem; color: var(--on-surface-variant);">找不到符合篩選條件的支出項目，請嘗試清除關鍵字或改選「全部四大類」。</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = rows.map(function (r) {
-        return `
-          <tr>
-            <td class="num-tabular" style="white-space:nowrap; color: var(--secondary);">${r.day}</td>
-            <td style="white-space:nowrap;">${r.cat}</td>
-            <td>${r.item}</td>
-            <td class="num">NT$ ${r.cost.toLocaleString()}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    /* ============================
-       6. SCROLL REVEAL & INIT
-       ============================ */
-    function initScrollReveal() {
-      const items = document.querySelectorAll('.reveal-item');
-      if (!('IntersectionObserver' in window)) {
-        items.forEach(function (el) { el.classList.add('is-visible'); });
-        return;
-      }
-      const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-
-      items.forEach(function (el) { observer.observe(el); });
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-      }
-      renderDays();
-      renderPassChecklist();
-      renderBudgetChart('category');
-      renderLedger();
-      initScrollReveal();
-
-      // Keyboard accessibility for SVG map nodes
-      document.querySelectorAll('.map-zone-btn').forEach(function (node) {
-        node.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            node.dispatchEvent(new Event('click'));
-          }
-        });
-      });
+      renderRoiSimulator();
+      renderLedgerRows(expenseItems);
+      initCharts();
     });
   </script>
 </body>
